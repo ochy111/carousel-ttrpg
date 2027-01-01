@@ -213,7 +213,7 @@ function buildSearchIndex() {
     items.push({
       group: `Trope · ${t.type}`,
       title: t.name,
-      subtitle: `${t.archetype || 'Universal'}${t.aspect ? ` · ${t.aspect}` : ''} · ${t.statUsed || '—'}`,
+      subtitle: `${t.archetype || 'General'}${t.aspect ? ` · ${t.aspect}` : ''} · ${t.statUsed || '—'}`,
       search: `${t.name} ${t.type} ${t.archetype} ${t.aspect} ${t.statUsed} ${(t.tags || []).join(' ')} ${t.description} ${t.flavor}`.toLowerCase(),
       route: `/tropes/${encodeURIComponent(t.id)}`,
       badgeClass: getTicketClass(t.type),

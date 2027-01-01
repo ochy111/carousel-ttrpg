@@ -252,11 +252,13 @@ export function render(container, ctx, params) {
       const archShort = selectedArch?.shortName || draft.highConcept || '';
       const q = tropeSearch.trim().toLowerCase();
       const filteredTropes = tropes.filter((t) => {
+        const tArch = (t.archetype || '').toLowerCase();
         const matchArch =
           showAllTropes ||
           !archShort ||
-          (t.archetype || '').toLowerCase() === archShort.toLowerCase() ||
-          (t.archetype || '').toLowerCase() === 'universal';
+          tArch === archShort.toLowerCase() ||
+          tArch === 'general' ||
+          tArch === 'universal';
         const matchQ = !q || `${t.name} ${t.type} ${t.archetype} ${t.aspect} ${t.description}`.toLowerCase().includes(q);
         return matchArch && matchQ;
       });
@@ -266,7 +268,7 @@ export function render(container, ctx, params) {
           <div class="row-between wrap" style="gap:0.65rem;">
             <div>
               <h2 class="serif" style="margin:0;">Step 4 — Red Wallpaper (Starting Tropes)</h2>
-              <p class="muted" style="margin:0.2rem 0 0;font-size:0.88rem;">Equipped: <strong>${draft.equippedTropes.length}</strong> ticket(s). Showing ${showAllTropes ? 'all archetypes' : `${escapeHtml(archShort || 'all')} & Universal`}.</p>
+              <p class="muted" style="margin:0.2rem 0 0;font-size:0.88rem;">Equipped: <strong>${draft.equippedTropes.length}</strong> ticket(s). Showing ${showAllTropes ? 'all archetypes' : `${escapeHtml(archShort || 'all')} & General`}.</p>
             </div>
             <label class="row" style="gap:0.4rem;font-size:0.85rem;cursor:pointer;">
               <input type="checkbox" id="wiz-show-all-tropes" ${showAllTropes ? 'checked' : ''} /> Show all archetypes
@@ -288,7 +290,7 @@ export function render(container, ctx, params) {
                             <span class="ticket-badge ${getTicketClass(t.type)}">${escapeHtml(t.type)}</span>
                           </div>
                           <div class="row wrap" style="gap:0.35rem;margin:0.35rem 0;">
-                            <span class="badge ticket-neutral">${escapeHtml(t.archetype || 'Universal')}</span>
+                            <span class="badge ticket-neutral">${escapeHtml(t.archetype || 'General')}</span>
                             ${t.aspect ? `<span class="badge ticket-neutral">${escapeHtml(t.aspect)}</span>` : ''}
                             ${t.statUsed ? `<span class="mono muted" style="font-size:0.74rem;">Stat: ${escapeHtml(t.statUsed)}</span>` : ''}
                           </div>

@@ -39,8 +39,10 @@ export function render(container, ctx) {
 
   const confirmedArchetypes = archetypes.filter((a) => a.status === 'confirmed');
   const otherArchetypesCount = archetypes.length - confirmedArchetypes.length;
-  const confirmedTropes = tropes.filter((t) => t.status === 'confirmed');
+  const featuredTropes = tropes.filter((t) => t.source === 'Tabletop Card').slice(0, 4);
+  const confirmedTropes = featuredTropes.length ? featuredTropes : tropes.slice(0, 4);
   const totalTicketTypes = Object.keys(TICKET_TYPES).length;
+  const tropeArchetypeCount = new Set(tropes.map((t) => t.archetype || 'General')).size;
   const ruleCategories = new Set(rules.map((r) => r.category || 'General'));
 
   const tropeById = new Map(tropes.map((t) => [t.id, t]));
@@ -92,7 +94,7 @@ export function render(container, ctx) {
               ${tropes.length}
             </div>
             <div class="muted" style="font-size:0.8rem;">
-              ${confirmedTropes.length} confirmed card${confirmedTropes.length === 1 ? '' : 's'} across all ${totalTicketTypes} ticket colors
+              Across ${tropeArchetypeCount} archetypes &amp; ${totalTicketTypes} ticket types
             </div>
           </button>
 
@@ -316,7 +318,7 @@ export function render(container, ctx) {
                         </div>
                         <div class="cinema-meta-cell">
                           <span class="cinema-meta-label">ARCHETYPE</span>
-                          <span class="cinema-meta-value">${escapeHtml(t.archetype || 'Universal')}</span>
+                          <span class="cinema-meta-value">${escapeHtml(t.archetype || 'General')}</span>
                         </div>
                         <div class="cinema-meta-cell">
                           <span class="cinema-meta-label">ASPECT</span>
@@ -330,7 +332,6 @@ export function render(container, ctx) {
                       ${renderCardDivider()}
                       <div class="row wrap" style="gap:0.4rem;">
                         <span class="ticket-badge ${getTicketClass(t.type)}">${escapeHtml(t.type)}</span>
-                        <span class="badge badge-confirmed">Confirmed Card</span>
                         ${t.cost ? `<span class="badge">Cost: ${escapeHtml(t.cost)}</span>` : ''}
                       </div>
                       <div class="cinema-body">

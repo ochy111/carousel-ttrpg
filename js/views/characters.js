@@ -479,11 +479,13 @@ function renderSheet(container, ctx, id) {
     const buildBody = () => {
       const q = search.trim().toLowerCase();
       const filtered = allTropes.filter((t) => {
+        const tArch = (t.archetype || '').toLowerCase();
         const matchesArch =
           showAll ||
           !archShort ||
-          (t.archetype || '').toLowerCase() === archShort.toLowerCase() ||
-          (t.archetype || '').toLowerCase() === 'universal';
+          tArch === archShort.toLowerCase() ||
+          tArch === 'general' ||
+          tArch === 'universal';
         const matchesQ =
           !q || `${t.name} ${t.type} ${t.archetype} ${t.aspect} ${t.description}`.toLowerCase().includes(q);
         return matchesArch && matchesQ;
@@ -502,7 +504,7 @@ function renderSheet(container, ctx, id) {
                 <div class="row wrap" style="gap:0.4rem;align-items:center;">
                   <strong>${escapeHtml(t.name)}</strong>
                   <span class="ticket-badge ${getTicketClass(t.type)}">${escapeHtml(t.type)}</span>
-                  <span class="badge ticket-neutral">${escapeHtml(t.archetype || 'Universal')}</span>
+                  <span class="badge ticket-neutral">${escapeHtml(t.archetype || 'General')}</span>
                   ${t.aspect ? `<span class="badge ticket-neutral">${escapeHtml(t.aspect)}</span>` : ''}
                   ${t.statUsed ? `<span class="mono muted" style="font-size:0.75rem;">${escapeHtml(t.statUsed)}</span>` : ''}
                 </div>
@@ -522,7 +524,7 @@ function renderSheet(container, ctx, id) {
       <div class="modal-header">
         <div>
           <h3 class="serif" style="margin:0;">The Red Wallpaper — Equip Tropes</h3>
-          <div class="muted" style="font-size:0.82rem;">Defaulting to ${escapeHtml(archShort || 'All')} &amp; Universal tickets</div>
+          <div class="muted" style="font-size:0.82rem;">Defaulting to ${escapeHtml(archShort || 'All')} &amp; General tickets</div>
         </div>
         <button type="button" class="btn btn-ghost btn-icon btn-sm" data-close-modal>&times;</button>
       </div>

@@ -7,7 +7,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "confirmed",
     "source": "Tabletop Card",
     "description": "Every monster has its weakness. The Scholar must work to find it. When formulating a plan that incorporates the enemy's mortal weakness, receive a bonus to Savvy. When fighting an enemy and attacking it with its mortal weakness, receive a bonus to Mettle.",
     "flavor": "Werewolf, meet silver bullet.",
@@ -27,7 +26,6 @@
     "aspect": "Researcher",
     "statUsed": "Savvy",
     "cost": "",
-    "status": "confirmed",
     "source": "Tabletop Card",
     "description": "In the movies, a character is often able to find the one line of text in a book that will help them solve the mystery or defeat the monster. It never takes more than a few moments of looking. When this ticket is equipped, the player will be given guidance on the red wallpaper to assist in searching through volumes of text for needed information. You will be drawn to it quickly.",
     "flavor": "This trope may help you find the information you need, but it's up to you to figure out how to use it.",
@@ -48,7 +46,6 @@
     "aspect": "Craven",
     "statUsed": "Savvy",
     "cost": "",
-    "status": "confirmed",
     "source": "Tabletop Card",
     "description": "The Hysteric has a keen sense of the ominous and strong self-preservation instincts. Using these abilities, they can ferret out Omens and help guide their group out of potentially tricky situations.\n\nBeware, the power of fear comes at a cost.",
     "flavor": "If you knew everything that was out to get you in Carousel, you would never be able to sleep.",
@@ -78,7 +75,6 @@
     "aspect": "Craven",
     "statUsed": "Moxie",
     "cost": "Lower Plot Armor (1d6 stat drop)",
-    "status": "confirmed",
     "source": "Tabletop Card",
     "description": "Nothing can frustrate a horrifying situation like someone with an annoying scream. Characters with this quality are often regarded as irritating, and their deaths are usually applauded. But one thing is for sure: when this character starts screaming, it feels like it lasts forever.\n\nWhen using this trope, a character's scream will make them temporarily invulnerable to direct attack, but it will agitate all those nearby and lower the user's Plot Armor. Roll a d6: on 1–5 lower the associated stat by 1 (1 Mettle, 2 Moxie, 3 Hustle, 4 Savvy, 5 Grit); on a 6 choose the stat to be lowered.",
     "flavor": "With a scream like that, the bad guy might not be the one who kills you.",
@@ -99,7 +95,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Passive (Halves Plot Armor)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -122,7 +117,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -145,7 +139,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -168,7 +161,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -191,7 +183,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -214,7 +205,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -237,7 +227,6 @@
     "aspect": "Critic",
     "statUsed": "Savvy",
     "cost": "Passive (Deathwatch)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -261,7 +250,6 @@
     "aspect": "Critic",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -285,7 +273,6 @@
     "aspect": "Fanatic",
     "statUsed": "Savvy",
     "cost": "Passive (Deathwatch)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -309,7 +296,6 @@
     "aspect": "Fanatic",
     "statUsed": "Mettle",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -333,7 +319,6 @@
     "aspect": "Fanatic",
     "statUsed": "Moxie",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -357,7 +342,6 @@
     "aspect": "Fanatic",
     "statUsed": "Mettle",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -381,7 +365,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "Passive (Deathwatch)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -406,7 +389,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Hustle",
     "cost": "Passive / 1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -430,7 +412,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -455,7 +436,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -479,7 +459,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -504,7 +483,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -530,7 +508,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -554,7 +531,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum (Once per Storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -578,7 +554,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Moxie",
     "cost": "Passive / 1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -603,7 +578,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -627,7 +601,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Moxie",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -651,7 +624,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -675,7 +647,6 @@
     "aspect": "Filmmaker",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Film Buff",
@@ -699,7 +670,6 @@
     "aspect": "",
     "statUsed": "Grit",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -722,7 +692,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -745,7 +714,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -768,7 +736,6 @@
     "aspect": "",
     "statUsed": "Grit",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -791,7 +758,6 @@
     "aspect": "Team Leader",
     "statUsed": "None",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -817,7 +783,6 @@
     "aspect": "Team Leader",
     "statUsed": "Moxie",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -840,7 +805,6 @@
     "aspect": "Scream Queen",
     "statUsed": "Moxie",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -863,7 +827,6 @@
     "aspect": "Scream Queen",
     "statUsed": "Grit",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -887,7 +850,6 @@
     "aspect": "Girl Next Door",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -910,7 +872,6 @@
     "aspect": "Girl Next Door",
     "statUsed": "Moxie",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -936,7 +897,6 @@
     "aspect": "Girl Next Door",
     "statUsed": "Moxie",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -960,7 +920,6 @@
     "aspect": "Girl Next Door",
     "statUsed": "Moxie",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -983,7 +942,6 @@
     "aspect": "Girl Next Door",
     "statUsed": "Moxie",
     "cost": "1 Narrative Momentum",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -1006,7 +964,6 @@
     "aspect": "Girl Next Door",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Final Girl",
@@ -1029,7 +986,6 @@
     "aspect": "Strategist",
     "statUsed": "Savvy",
     "cost": "Once per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Scholar",
@@ -1053,7 +1009,6 @@
     "aspect": "Researcher",
     "statUsed": "Savvy",
     "cost": "Passive (1 Fate Point for Deep Audit)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Scholar",
@@ -1077,7 +1032,6 @@
     "aspect": "Sleuth",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Scholar",
@@ -1104,7 +1058,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Scholar",
@@ -1129,7 +1082,6 @@
     "aspect": "Sleuth",
     "statUsed": "Savvy",
     "cost": "Passive (Requires Optical Prop)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Scholar",
@@ -1155,7 +1107,6 @@
     "aspect": "Medic",
     "statUsed": "Savvy",
     "cost": "1 Fate Point (Once per Storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1179,7 +1130,6 @@
     "aspect": "Medic",
     "statUsed": "Moxie",
     "cost": "Once per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1203,7 +1153,6 @@
     "aspect": "Medic",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1230,7 +1179,6 @@
     "aspect": "Any",
     "statUsed": "Savvy",
     "cost": "Once per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1258,7 +1206,6 @@
     "aspect": "Medic",
     "statUsed": "Moxie",
     "cost": "Once per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1282,7 +1229,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1306,7 +1252,6 @@
     "aspect": "Psychiatrist",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1334,7 +1279,6 @@
     "aspect": "Psychiatrist",
     "statUsed": "Savvy",
     "cost": "Once per Storyline (Early Act)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1358,7 +1302,6 @@
     "aspect": "Psychiatrist",
     "statUsed": "Moxie",
     "cost": "Once per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1382,7 +1325,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Once per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1406,7 +1348,6 @@
     "aspect": "Coroner",
     "statUsed": "Savvy",
     "cost": "1 Fate Point (or Free via Create an Advantage)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1430,7 +1371,6 @@
     "aspect": "Coroner",
     "statUsed": "Savvy",
     "cost": "Once per Storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1455,7 +1395,6 @@
     "aspect": "Coroner",
     "statUsed": "Savvy",
     "cost": "1 Missing Poster (Storyline Rule)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Doctor",
@@ -1480,7 +1419,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Free (1/storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1506,7 +1444,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Free (before First Blood)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1533,7 +1470,6 @@
     "aspect": "",
     "statUsed": "Grit",
     "cost": "Free (1/scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1558,7 +1494,6 @@
     "aspect": "",
     "statUsed": "Grit",
     "cost": "1 Fate Point (1/storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1583,7 +1518,6 @@
     "aspect": "Sport",
     "statUsed": "Mettle",
     "cost": "Free (when targeting an engaged foe)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1609,7 +1543,6 @@
     "aspect": "Sport",
     "statUsed": "Mettle",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1637,7 +1570,6 @@
     "aspect": "Sport",
     "statUsed": "Hustle",
     "cost": "1 Fate Point (storyline entry)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1664,7 +1596,6 @@
     "aspect": "Stud",
     "statUsed": "Moxie",
     "cost": "Passive / 1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1692,7 +1623,6 @@
     "aspect": "Health Nut",
     "statUsed": "Grit",
     "cost": "Free (1/scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1719,7 +1649,6 @@
     "aspect": "Health Nut",
     "statUsed": "Grit",
     "cost": "Free (while grouped)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1746,7 +1675,6 @@
     "aspect": "Health Nut",
     "statUsed": "Grit",
     "cost": "1 Fate Point (1/storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1774,7 +1702,6 @@
     "aspect": "Health Nut",
     "statUsed": "Grit",
     "cost": "Passive (storyline rule)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1801,7 +1728,6 @@
     "aspect": "Health Nut",
     "statUsed": "Grit",
     "cost": "Passive (while restrained or captive)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1829,7 +1755,6 @@
     "aspect": "Health Nut",
     "statUsed": "Grit",
     "cost": "Free (after physical exertion)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1857,7 +1782,6 @@
     "aspect": "Health Nut",
     "statUsed": "Grit",
     "cost": "Free (1/scene when cornered or fleeing)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1885,7 +1809,6 @@
     "aspect": "Health Nut",
     "statUsed": "Grit",
     "cost": "Free (when refusing temptation)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1912,7 +1835,6 @@
     "aspect": "Health Nut",
     "statUsed": "Hustle",
     "cost": "Free (1/scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1939,7 +1861,6 @@
     "aspect": "Fitness Expert",
     "statUsed": "Moxie",
     "cost": "Free (1/scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "athlete",
@@ -1968,7 +1889,6 @@
     "aspect": "Gentle Giant",
     "statUsed": "Mettle",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -1995,7 +1915,6 @@
     "aspect": "Any",
     "statUsed": "Moxie",
     "cost": "Free (1/scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -2023,7 +1942,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Free (1/scene when size is mentioned)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -2049,7 +1967,6 @@
     "aspect": "",
     "statUsed": "None",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -2075,7 +1992,6 @@
     "aspect": "",
     "statUsed": "None",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -2101,7 +2017,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Free (1/storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -2127,7 +2042,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Free (1/scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -2152,7 +2066,6 @@
     "aspect": "Gentle Giant",
     "statUsed": "Moxie",
     "cost": "1 Fate Point (1/storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -2180,7 +2093,6 @@
     "aspect": "Bully",
     "statUsed": "Mettle",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -2211,7 +2123,6 @@
     "aspect": "Bully",
     "statUsed": "Grit",
     "cost": "Passive (triggers on defeat at Second Blood or later)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "bruiser",
@@ -2239,7 +2150,6 @@
     "aspect": "Beauty",
     "statUsed": "Grit",
     "cost": "Passive (Mandatory Compel at First Blood)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2271,7 +2181,6 @@
     "aspect": "Any",
     "statUsed": "Moxie",
     "cost": "Free (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2300,7 +2209,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2326,7 +2234,6 @@
     "aspect": "Any",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2355,7 +2262,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2381,7 +2287,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Passive (Triggers on Taken Out)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2406,7 +2311,6 @@
     "aspect": "Beauty",
     "statUsed": "Moxie",
     "cost": "Free Action (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2433,7 +2337,6 @@
     "aspect": "Beauty",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2460,7 +2363,6 @@
     "aspect": "Beauty",
     "statUsed": "Moxie",
     "cost": "Passive (Conditional)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2487,7 +2389,6 @@
     "aspect": "Beauty",
     "statUsed": "Moxie",
     "cost": "1 Fate Point (Storyline Setup)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2514,7 +2415,6 @@
     "aspect": "Celebrity",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2541,7 +2441,6 @@
     "aspect": "Celebrity",
     "statUsed": "None",
     "cost": "Passive (Loadout Rule)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2568,7 +2467,6 @@
     "aspect": "Celebrity",
     "statUsed": "Moxie",
     "cost": "1 Fate Point (1/Storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2595,7 +2493,6 @@
     "aspect": "Celebrity",
     "statUsed": "Moxie",
     "cost": "Free (Between Storylines)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2622,7 +2519,6 @@
     "aspect": "Celebrity",
     "statUsed": "Moxie",
     "cost": "Passive (Carryover)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2649,7 +2545,6 @@
     "aspect": "Celebrity",
     "statUsed": "Moxie",
     "cost": "1 Fate Point (1/Storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2676,7 +2571,6 @@
     "aspect": "Socialite",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2703,7 +2597,6 @@
     "aspect": "Socialite",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2730,7 +2623,6 @@
     "aspect": "Socialite",
     "statUsed": "Grit",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "eye-candy",
@@ -2757,7 +2649,6 @@
     "aspect": "Jokester",
     "statUsed": "Moxie",
     "cost": "1 Fate Point (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -2786,7 +2677,6 @@
     "aspect": "Jokester",
     "statUsed": "Moxie",
     "cost": "1 Fate Point (Storyline Setup)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -2814,7 +2704,6 @@
     "aspect": "Stooge",
     "statUsed": "Moxie",
     "cost": "Free (1/Conflict)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -2841,7 +2730,6 @@
     "aspect": "Stooge",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -2868,7 +2756,6 @@
     "aspect": "Cynic",
     "statUsed": "Savvy",
     "cost": "Free (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -2895,7 +2782,6 @@
     "aspect": "Cynic",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -2922,7 +2808,6 @@
     "aspect": "Cynic",
     "statUsed": "Moxie",
     "cost": "Free (1/Storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -2949,7 +2834,6 @@
     "aspect": "Cynic",
     "statUsed": "Savvy",
     "cost": "1 Fate Point (Conditional)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -2976,7 +2860,6 @@
     "aspect": "Cynic",
     "statUsed": "Savvy",
     "cost": "1 Fate Point (Post-First Blood)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -3003,7 +2886,6 @@
     "aspect": "Cynic",
     "statUsed": "Savvy",
     "cost": "Free (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -3030,7 +2912,6 @@
     "aspect": "Cynic",
     "statUsed": "Savvy",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -3057,7 +2938,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Free (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "comedian",
@@ -3083,7 +2963,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Passive (1 Fate Point to sharpen)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Hysteric",
@@ -3106,7 +2985,6 @@
     "aspect": "Craven",
     "statUsed": "Moxie",
     "cost": "1 Fate Point per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Hysteric",
@@ -3129,7 +3007,6 @@
     "aspect": "",
     "statUsed": "None",
     "cost": "Once per Storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Hysteric",
@@ -3152,7 +3029,6 @@
     "aspect": "Defiant",
     "statUsed": "Hustle",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Hysteric",
@@ -3175,7 +3051,6 @@
     "aspect": "Defiant",
     "statUsed": "Mettle",
     "cost": "1 Fate Point per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Hysteric",
@@ -3198,7 +3073,6 @@
     "aspect": "Defiant",
     "statUsed": "Moxie",
     "cost": "1 Fate Point (Triggers Omen)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Hysteric",
@@ -3221,7 +3095,6 @@
     "aspect": "Defiant",
     "statUsed": "Grit",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Hysteric",
@@ -3244,7 +3117,6 @@
     "aspect": "Defiant",
     "statUsed": "Moxie",
     "cost": "1 Action (Free once per Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Hysteric",
@@ -3267,7 +3139,6 @@
     "aspect": "Craven",
     "statUsed": "None",
     "cost": "Automatic on Party Wipe",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Hysteric",
@@ -3290,7 +3161,6 @@
     "aspect": "Extra",
     "statUsed": "Savvy",
     "cost": "1 Fate Point (or Pre-Scene Check)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3313,7 +3183,6 @@
     "aspect": "Extra",
     "statUsed": "Hustle",
     "cost": "1 Fate Point per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3336,7 +3205,6 @@
     "aspect": "Extra",
     "statUsed": "Savvy",
     "cost": "Free once per Scene (1 Fate Point thereafter)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3359,7 +3227,6 @@
     "aspect": "Extra",
     "statUsed": "Savvy",
     "cost": "1 Action (Create an Advantage)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3382,7 +3249,6 @@
     "aspect": "Extra",
     "statUsed": "None",
     "cost": "Passive (Rule)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3405,7 +3271,6 @@
     "aspect": "Extra",
     "statUsed": "Savvy",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3429,7 +3294,6 @@
     "aspect": "Extra",
     "statUsed": "None",
     "cost": "1 Fate Point per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3452,7 +3316,6 @@
     "aspect": "Recast",
     "statUsed": "Savvy",
     "cost": "Passive (Through Second Blood)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3475,7 +3338,6 @@
     "aspect": "Recast",
     "statUsed": "Savvy",
     "cost": "2 Fate Points (Rescue Entry)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3499,7 +3361,6 @@
     "aspect": "Recast",
     "statUsed": "None",
     "cost": "Passive (Persistent Companion)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3522,7 +3383,6 @@
     "aspect": "Recast",
     "statUsed": "Savvy",
     "cost": "1 Action (Free once per Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3545,7 +3405,6 @@
     "aspect": "Stand-In",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3568,7 +3427,6 @@
     "aspect": "Underdog",
     "statUsed": "Moxie",
     "cost": "Passive (Storyline Arc)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3594,7 +3452,6 @@
     "aspect": "Underdog",
     "statUsed": "Moxie",
     "cost": "1 Action (Shifts Spotlight)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3617,7 +3474,6 @@
     "aspect": "Underdog",
     "statUsed": "Moxie",
     "cost": "Storyline Commitment",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3640,7 +3496,6 @@
     "aspect": "Underdog",
     "statUsed": "Moxie",
     "cost": "1 Fate Point (Once per Storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3663,7 +3518,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Storyline Role Commitment",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Wallflower",
@@ -3686,7 +3540,6 @@
     "aspect": "Stranger",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3709,7 +3562,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3731,7 +3583,6 @@
     "aspect": "",
     "statUsed": "None",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3753,7 +3604,6 @@
     "aspect": "Stranger",
     "statUsed": "Moxie",
     "cost": "Passive (Compel Risk)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3776,7 +3626,6 @@
     "aspect": "Newcomer",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3799,7 +3648,6 @@
     "aspect": "Stranger",
     "statUsed": "Hustle",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3822,7 +3670,6 @@
     "aspect": "Criminal",
     "statUsed": "Hustle",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3846,7 +3693,6 @@
     "aspect": "",
     "statUsed": "Grit",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3868,7 +3714,6 @@
     "aspect": "Criminal",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3891,7 +3736,6 @@
     "aspect": "Newcomer",
     "statUsed": "Mettle",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3914,7 +3758,6 @@
     "aspect": "Criminal",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3937,7 +3780,6 @@
     "aspect": "Criminal",
     "statUsed": "Hustle",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3960,7 +3802,6 @@
     "aspect": "Newcomer",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -3983,7 +3824,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4006,7 +3846,6 @@
     "aspect": "Stranger",
     "statUsed": "Savvy",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4031,7 +3870,6 @@
     "aspect": "Newcomer",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4055,7 +3893,6 @@
     "aspect": "Criminal",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4079,7 +3916,6 @@
     "aspect": "",
     "statUsed": "Grit",
     "cost": "Once per storyline (Finale)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4102,7 +3938,6 @@
     "aspect": "Criminal",
     "statUsed": "Hustle",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4125,7 +3960,6 @@
     "aspect": "Criminal",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4148,7 +3982,6 @@
     "aspect": "Stranger",
     "statUsed": "Hustle",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4172,7 +4005,6 @@
     "aspect": "Criminal",
     "statUsed": "Hustle",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4195,7 +4027,6 @@
     "aspect": "Newcomer",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4218,7 +4049,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4241,7 +4071,6 @@
     "aspect": "Stranger",
     "statUsed": "Moxie",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4264,7 +4093,6 @@
     "aspect": "Newcomer",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Outsider",
@@ -4287,7 +4115,6 @@
     "aspect": "Seer",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4311,7 +4138,6 @@
     "aspect": "Occultist",
     "statUsed": "Moxie",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4334,7 +4160,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4356,7 +4181,6 @@
     "aspect": "Exorcist",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4379,7 +4203,6 @@
     "aspect": "Occultist",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4402,7 +4225,6 @@
     "aspect": "Occultist",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4426,7 +4248,6 @@
     "aspect": "Exorcist",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4450,7 +4271,6 @@
     "aspect": "Seer",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4473,7 +4293,6 @@
     "aspect": "Occultist",
     "statUsed": "Savvy",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4496,7 +4315,6 @@
     "aspect": "Exorcist",
     "statUsed": "Moxie",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4521,7 +4339,6 @@
     "aspect": "Seer",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4544,7 +4361,6 @@
     "aspect": "Seer",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4568,7 +4384,6 @@
     "aspect": "Occultist",
     "statUsed": "Savvy",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4592,7 +4407,6 @@
     "aspect": "Seer",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4615,7 +4429,6 @@
     "aspect": "Seer",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4638,7 +4451,6 @@
     "aspect": "Exorcist",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4661,7 +4473,6 @@
     "aspect": "Seer",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4688,7 +4499,6 @@
     "aspect": "Seer",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4711,7 +4521,6 @@
     "aspect": "Seer",
     "statUsed": "Moxie",
     "cost": "Once per storyline (On Defeat)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4734,7 +4543,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4756,7 +4564,6 @@
     "aspect": "Exorcist",
     "statUsed": "Moxie",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4779,7 +4586,6 @@
     "aspect": "Exorcist",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Psychic",
@@ -4807,7 +4613,6 @@
     "aspect": "Commando",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -4830,7 +4635,6 @@
     "aspect": "",
     "statUsed": "None",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -4853,7 +4657,6 @@
     "aspect": "GI",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -4876,7 +4679,6 @@
     "aspect": "Commando",
     "statUsed": "Savvy",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -4899,7 +4701,6 @@
     "aspect": "GI",
     "statUsed": "Moxie",
     "cost": "Once per conflict",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -4922,7 +4723,6 @@
     "aspect": "Commando",
     "statUsed": "None",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -4945,7 +4745,6 @@
     "aspect": "Agent",
     "statUsed": "Moxie",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -4969,7 +4768,6 @@
     "aspect": "Any",
     "statUsed": "Moxie",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -4995,7 +4793,6 @@
     "aspect": "Commando",
     "statUsed": "Mettle",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5019,7 +4816,6 @@
     "aspect": "GI",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5042,7 +4838,6 @@
     "aspect": "Agent",
     "statUsed": "Savvy",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5065,7 +4860,6 @@
     "aspect": "GI",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5091,7 +4885,6 @@
     "aspect": "Commando",
     "statUsed": "Hustle",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5114,7 +4907,6 @@
     "aspect": "Agent",
     "statUsed": "Hustle",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5137,7 +4929,6 @@
     "aspect": "GI",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5160,7 +4951,6 @@
     "aspect": "Commando",
     "statUsed": "Mettle",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5184,7 +4974,6 @@
     "aspect": "GI",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5207,7 +4996,6 @@
     "aspect": "GI",
     "statUsed": "Moxie",
     "cost": "Once per storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5231,7 +5019,6 @@
     "aspect": "Agent",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5254,7 +5041,6 @@
     "aspect": "Agent",
     "statUsed": "Moxie",
     "cost": "Once per scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Soldier",
@@ -5277,7 +5063,6 @@
     "aspect": "",
     "statUsed": "Any",
     "cost": "1 Fate Point per Storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5300,7 +5085,6 @@
     "aspect": "",
     "statUsed": "Any",
     "cost": "Passive (1 Fate Point to Expand)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5323,7 +5107,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Free (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5346,7 +5129,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5369,7 +5151,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1 Fate Point per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5392,7 +5173,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5415,7 +5195,6 @@
     "aspect": "",
     "statUsed": "None",
     "cost": "1 Fate Point per Storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5438,7 +5217,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1 Fate Point (1/Storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5461,7 +5239,6 @@
     "aspect": "Hardboiled",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5485,7 +5262,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5508,7 +5284,6 @@
     "aspect": "",
     "statUsed": "None",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5531,7 +5306,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Free (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5554,7 +5328,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Free (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5577,7 +5350,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Free (1/Session)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5600,7 +5372,6 @@
     "aspect": "Any",
     "statUsed": "Savvy",
     "cost": "Free (1/Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5627,7 +5398,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1 Fate Point per Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5650,7 +5420,6 @@
     "aspect": "Any",
     "statUsed": "Savvy",
     "cost": "Passive (1/Storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5676,7 +5445,6 @@
     "aspect": "",
     "statUsed": "None",
     "cost": "1 Fate Point per Storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5699,7 +5467,6 @@
     "aspect": "Any",
     "statUsed": "Moxie",
     "cost": "Free (1/Storyline)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5725,7 +5492,6 @@
     "aspect": "",
     "statUsed": "Grit",
     "cost": "Free (1/Scene) or 1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Advanced Archetype",
@@ -5748,7 +5514,6 @@
     "aspect": "Trespassers Bleed on My Ground",
     "statUsed": "Mettle",
     "cost": "Passive (Trigger: Domain Intrusion)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5773,7 +5538,6 @@
     "aspect": "Only the Guilty Face the Blade",
     "statUsed": "Savvy",
     "cost": "Passive (Targeting Restriction)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5798,7 +5562,6 @@
     "aspect": "Savor the Chase Before the Kill",
     "statUsed": "Moxie",
     "cost": "Passive (Compel / Pacing)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5823,7 +5586,6 @@
     "aspect": "An Endless Harvest of Thralls",
     "statUsed": "Any",
     "cost": "1 GM Fate Point or Scene Beat",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5848,7 +5610,6 @@
     "aspect": "Deaf to Tears, Bound to Equations",
     "statUsed": "Savvy",
     "cost": "Passive (Stat Substitution)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5873,7 +5634,6 @@
     "aspect": "Flaws Buried in Brilliance",
     "statUsed": "Savvy",
     "cost": "Passive (Exploitable Weakness)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5898,7 +5658,6 @@
     "aspect": "Kill the Shell, Never the Signal",
     "statUsed": "Savvy",
     "cost": "Passive (Vessel Respawn)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5923,7 +5682,6 @@
     "aspect": "Always One More Contingency",
     "statUsed": "Savvy",
     "cost": "1 GM Fate Point (Finale)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5948,7 +5706,6 @@
     "aspect": "Every Corridor Is a Trap",
     "statUsed": "Hustle",
     "cost": "Once per Zone Transition",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5973,7 +5730,6 @@
     "aspect": "Protocol Overrides Impulse",
     "statUsed": "Savvy",
     "cost": "Passive (Strict Directive)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -5998,7 +5754,6 @@
     "aspect": "Look What Grief Made Me Become",
     "statUsed": "Moxie",
     "cost": "Once per Finale",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6022,7 +5777,6 @@
     "aspect": "Two Faces, Two Nightmares",
     "statUsed": "Any",
     "cost": "1 Action or Scene Shift",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6047,7 +5801,6 @@
     "aspect": "Not Before the Third Act",
     "statUsed": "None",
     "cost": "Passive (Pre-Finale Protection)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6072,7 +5825,6 @@
     "aspect": "Untouchable Without the Right Bane",
     "statUsed": "None",
     "cost": "Passive (Alternate State)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6097,7 +5849,6 @@
     "aspect": "One Last Scare Before the Credits",
     "statUsed": "Any",
     "cost": "Trigger: Upon Defeat",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6122,7 +5873,6 @@
     "aspect": "Alive Until the Ritual Is Ready",
     "statUsed": "Mettle",
     "cost": "Passive (Pre-Finale Capture)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6147,7 +5897,6 @@
     "aspect": "No Secret Escapes the Lens",
     "statUsed": "Savvy",
     "cost": "Passive (Omniscient Sight)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6172,7 +5921,6 @@
     "aspect": "Every Hidden Door Answers Its Hand",
     "statUsed": "Hustle",
     "cost": "Passive (In Lair)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6197,7 +5945,6 @@
     "aspect": "One True Bane Breaks the Beast",
     "statUsed": "Savvy",
     "cost": "Passive (Specific Vulnerability)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6222,7 +5969,6 @@
     "aspect": "Nothing Hides Beneath Your Skin",
     "statUsed": "Moxie",
     "cost": "1 Action (Moxie vs. Grit/Moxie)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6246,7 +5992,6 @@
     "aspect": "Ironclad Word, Fatal Terms",
     "statUsed": "Moxie",
     "cost": "Passive (Binding Oath)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6271,7 +6016,6 @@
     "aspect": "A Monster Playing Below Its Weight",
     "statUsed": "None",
     "cost": "Passive (Power Limiter)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6296,7 +6040,6 @@
     "aspect": "Neither Savior Nor Simple Devil",
     "statUsed": "Moxie",
     "cost": "Passive (Gray Morality)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6321,7 +6064,6 @@
     "aspect": "Every Technicality Cuts Both Ways",
     "statUsed": "Moxie",
     "cost": "Passive (+2 to Loophole Plays)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6346,7 +6088,6 @@
     "aspect": "Anathema to Sacred Ground",
     "statUsed": "Grit",
     "cost": "Passive (Demonbane Vulnerability)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6371,7 +6112,6 @@
     "aspect": "No Lock Keeps the Dread Out",
     "statUsed": "Moxie",
     "cost": "1 Action (Barrier Bypass)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6396,7 +6136,6 @@
     "aspect": "No Protagonist Immunity Tonight",
     "statUsed": "None",
     "cost": "Passive (Plot Armor Strip)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6421,7 +6160,6 @@
     "aspect": "Unseen Until the Dread Peaks",
     "statUsed": "Hustle",
     "cost": "Passive (Delayed Reveal)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6446,7 +6184,6 @@
     "aspect": "Merciless Guardian of a Sacred Charge",
     "statUsed": "Mettle",
     "cost": "Passive (Obsessive Focus)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6471,7 +6208,6 @@
     "aspect": "Sever the Tether, Shatter the Monster",
     "statUsed": "Savvy",
     "cost": "Passive (External Source)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6496,7 +6232,6 @@
     "aspect": "Fought in the Soul, Not the Flesh",
     "statUsed": "Grit",
     "cost": "Passive (Non-Physical Combat)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6521,7 +6256,6 @@
     "aspect": "Out of the Mask Before You Blink",
     "statUsed": "Hustle",
     "cost": "Free Action (Out of Sight)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6546,7 +6280,6 @@
     "aspect": "Just Another Face in the Crowd",
     "statUsed": "Moxie",
     "cost": "Passive (Civilian Persona)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6571,7 +6304,6 @@
     "aspect": "Crying Wolf to Deaf Authorities",
     "statUsed": "Moxie",
     "cost": "Passive (NPC Skepticism)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6596,7 +6328,6 @@
     "aspect": "Every Victim Fits the List",
     "statUsed": "Savvy",
     "cost": "Passive (Pre-Finale Motive)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6621,7 +6352,6 @@
     "aspect": "No Witness Where the Camera Doesn't Look",
     "statUsed": "Hustle",
     "cost": "Passive (Off-Screen Movement)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6646,7 +6376,6 @@
     "aspect": "Everyone Looks Guilty When the Lights Cut",
     "statUsed": "Savvy",
     "cost": "Passive (Pre-Finale Paranoia)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6671,7 +6400,6 @@
     "aspect": "Unmask the Truth or Watch It Rise Again",
     "statUsed": "Savvy",
     "cost": "Passive (Mystery Lock)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon · Enemy)",
     "tags": [
       "Enemy Trope",
@@ -6692,20 +6420,19 @@
     "id": "univ-zippos-are-cheap",
     "name": "Zippos Are Cheap",
     "type": "Buff",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1/Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Green Ticket",
       "Buff",
       "Fire",
       "Trap",
       "Climax",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Whenever you execute a Savvy Overcome or Create an Advantage roll for a scheme that concludes with flicking a lit lighter onto accelerant and walking away without looking back, gain +2 to the roll and add a free invoke to the resulting Fire or Explosion situation aspect.",
     "flavor": "Nobody in the history of cinema has ever walked back into the burning barn to retrieve a ten-dollar lighter.",
@@ -6716,19 +6443,18 @@
     "id": "univ-lets-not-fight",
     "name": "Let's Not Fight",
     "type": "Buff",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Green Ticket",
       "Buff",
       "Teamwork",
       "Social",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "When you step between two arguing allies and succeed on a Moxie Create an Advantage roll (Opposition Fair +2) to restore group solidarity, place a 'United Front' aspect on the scene with two free invokes usable by the reconciled teammates.",
     "flavor": "Nothing sharpens a survival team's focus quite like shouting through their grievances five minutes before the killer kicks the door in.",
@@ -6739,20 +6465,19 @@
     "id": "univ-escape-artist",
     "name": "Escape Artist",
     "type": "Buff",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Free (Trigger)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Green Ticket",
       "Buff",
       "Chase",
       "Captivity",
       "Escape",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Active only while restrained, captured, or participating in a Chase contest. You may roll Savvy in place of Hustle to slip bindings or flee hazards, gaining +2 on any Overcome roll tied to a plausible escape plan.",
     "flavor": "A loose radiator bolt and a hairpin are all the script needs to get you out of the basement.",
@@ -6763,19 +6488,18 @@
     "id": "univ-dead-man-walking",
     "name": "Dead Man Walking",
     "type": "Buff",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Grit",
     "cost": "1/Storyline (Fatal Trigger)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Green Ticket",
       "Buff",
       "Last Stand",
       "Endurance",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "When you suffer a Severe Consequence or would be Taken Out by a mortal injury, you may postpone collapse for one final scene. Gain +3 to Grit Overcome and Defend rolls to reach an ally and deliver crucial intelligence before inevitably succumbing.",
     "flavor": "The wound already wrote your obituary, but the camera refuses to cut until you gasp out the killer's name.",
@@ -6786,19 +6510,18 @@
     "id": "univ-liquid-courage",
     "name": "Liquid Courage",
     "type": "Buff",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Scene (Requires Drink)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Green Ticket",
       "Buff",
       "Fear",
       "Resolve",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "By taking a swig from a flask or bottle immediately before facing a terrifying hazard, place a 'Liquid Courage' boost on yourself and gain +2 to your next Grit or Moxie roll against fear, intimidation, or reckless physical stunts.",
     "flavor": "Cheap whiskey tastes like gasoline, which is exactly what it takes to kick open a haunted cellar door.",
@@ -6809,20 +6532,19 @@
     "id": "univ-a-hopeless-plea",
     "name": "A Hopeless Plea",
     "type": "Insight",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Blue Ticket",
       "Insight",
       "Captivity",
       "Social",
       "Interrogation",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "When cornered or captured, beg your antagonist aloud for mercy and roll Moxie to Overcome their Will or Savvy. The foe must explicitly answer; success reveals whether they can be reasoned with and exposes one hidden Aspect naming who or what truly controls them.",
     "flavor": "A monster that hesitates when you beg for your life isn't the real director of this massacre.",
@@ -6833,20 +6555,19 @@
     "id": "univ-location-scout",
     "name": "Location Scout",
     "type": "Insight",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1/Storyline",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Blue Ticket",
       "Insight",
       "Navigation",
       "Preparation",
       "Set",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Upon arriving at a storyline's primary set, roll Savvy to Create an Advantage representing spatial foresight. On a success, the GM reveals one future set-piece zone or hidden exit before the cast reaches it, granting a free invoke when navigating or setting an ambush there.",
     "flavor": "Every abandoned asylum looks the same until you spot the service stairwell the cameraman framed in the opening shot.",
@@ -6857,20 +6578,19 @@
     "id": "univ-coyote-in-a-trap",
     "name": "Coyote in a Trap",
     "type": "Action",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Grit",
     "cost": "Take a Mild or Moderate Consequence",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Red Ticket",
       "Action",
       "Escape",
       "Sacrifice",
       "Chase",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "While pinned, snared, or held captive, willingly inflict a Mild or Moderate physical Consequence on yourself to break free immediately. Gain +3 on Grit or Hustle rolls to win the ensuing Chase or escape the zone, and ignore movement penalties from that self-inflicted wound for the rest of the scene.",
     "flavor": "A trapped animal chews through bone without blinking; the only question is how badly you want to see the credits.",
@@ -6881,19 +6601,18 @@
     "id": "univ-hide-and-seek",
     "name": "Hide and Seek",
     "type": "Rule",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Purple Ticket",
       "Rule",
       "Stealth",
       "Chase",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Alters standard Chase contest rules: instead of contesting a pursuer's Hustle with your own Hustle, you may duck out of sight and pit your Savvy against the hunter's Savvy to secure a hiding place and end the pursuit.",
     "flavor": "You don't need to outrun the slasher if you know which linen closet stays out of the flashlight beam.",
@@ -6904,20 +6623,19 @@
     "id": "univ-bad-luck-magnet",
     "name": "Bad Luck Magnet",
     "type": "Rule",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "None",
     "cost": "Passive (Cursed Rule)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Purple Ticket",
       "Rule",
       "Cursed",
       "Support",
       "Aggro",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Alters targeting and misfortune rules: enemies always prioritize you first regardless of Plot Armor, and your own non-defense Overcome rolls suffer a -4 penalty (or automatic failure when invoked by the GM). In exchange, every ally in the storyline gains +2 to all rolls while you remain alive and active.",
     "flavor": "Every loose floorboard, jammed bolt, and falling chandelier finds you first—which means your friends walk through hell untouched.",
@@ -6928,20 +6646,19 @@
     "id": "univ-master-and-apprentice",
     "name": "Master and Apprentice",
     "type": "Rule",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Storyline (Downtime Scene)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Purple Ticket",
       "Rule",
       "Mentorship",
       "Teamwork",
       "Sharing",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "During a preparation or downtime scene, designate one ally as your apprentice and make a Moxie Create an Advantage roll (Opposition Fair +2). For the next storyline, your apprentice may temporarily use one teachable stunt or trope you possess, regardless of their Archetype.",
     "flavor": "Watch my hands once, kid, because if I don't make it past Act Two, you're finishing the ritual.",
@@ -6952,21 +6669,20 @@
     "id": "univ-just-out-of-shot",
     "name": "Just Out of Shot",
     "type": "Rule",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Hustle",
     "cost": "1/Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Purple Ticket",
       "Blue Ticket",
       "Rule",
       "Insight",
       "Stealth",
       "Camera",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Alters scene framing: roll Hustle to slip just outside the camera's active focus while observing the current zone. Enemies treat you as off-screen and cannot target you directly until you intervene, and you gain one free insight question about what happens in-frame.",
     "flavor": "If the lens tilts three inches to the left, you practically stop existing until you decide to step back into frame.",
@@ -6977,20 +6693,19 @@
     "id": "univ-what-doesnt-kill-them-makes-them-angry",
     "name": "What Doesn't Kill Them Makes Them Angry",
     "type": "Debuff",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "Free (Trigger)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Orange Ticket",
       "Debuff",
       "Bait",
       "Trap",
       "Chase",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Whenever an attack or trap you spring deals Stress or a Consequence without Taking Out the enemy, roll Savvy to attach a 'Blinded by Rage' situation aspect to that foe with a free invoke. While enraged, the monster takes -2 to Savvy rolls and pursues predictable Chase lines.",
     "flavor": "You couldn't put the beast down with one shot, so you settled for making it too furious to check for tripwires.",
@@ -7001,21 +6716,20 @@
     "id": "univ-steal-the-spotlight",
     "name": "Steal the Spotlight",
     "type": "Debuff",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Orange Ticket",
       "Green Ticket",
       "Debuff",
       "Buff",
       "Spotlight",
       "Drama",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "During a climactic moment, upstage another character with an opposed Moxie roll. On a success, strip up to two active boosts or free invokes from their buffs and transfer them directly onto yourself, placing a 'Upstaged' aspect on your rival.",
     "flavor": "Nice monologue—shame the audience only remembers who delivered the final punchline.",
@@ -7026,19 +6740,18 @@
     "id": "univ-just-walk-it-off",
     "name": "Just Walk It Off",
     "type": "Healing",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Grit",
     "cost": "1/Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "White Ticket",
       "Healing",
       "Endurance",
       "Recovery",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "By refusing to sit down and forcing yourself to keep moving between zones after taking a hit, roll Grit (Opposition Fair +2) to begin immediate recovery on a Mild physical Consequence or clear 2 Physical Stress between scenes.",
     "flavor": "A limp only slows you down until the next exterior cut miraculously forgets which leg got slashed.",
@@ -7049,14 +6762,12 @@
     "id": "univ-you-were-having-a-nightmare",
     "name": "You Were Having a Nightmare...",
     "type": "Healing",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "White Ticket",
       "Pink Ticket",
       "Red Ticket",
@@ -7064,7 +6775,8 @@
       "Perk",
       "Action",
       "Mental",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Shake an ally awake or snap them out of supernatural panic with a Moxie Overcome roll (Opposition Fair +2). On a success, clear their 'Terrified' or 'Trance' mental situation aspect and recover 2 Mental Stress (or begin healing a Mild mental Consequence).",
     "flavor": "Breathe—you're still in the cabin, the door is bolted, and whatever was whispering in the dark wasn't real.",
@@ -7075,20 +6787,19 @@
     "id": "univ-out-like-a-light",
     "name": "Out Like a Light",
     "type": "Perk",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Pink Ticket",
       "Perk",
       "Sleep",
       "Rest",
       "Deception",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Whenever the scene allows a moment of stillness, roll Moxie to instantly drop into genuine restorative sleep or convincingly feign unconsciousness on command. You clear 1 extra Stress during brief rests and gain +2 to Defend against tests checking whether you are faking.",
     "flavor": "In a town where nightmares hunt the waking, falling asleep in three seconds flat is practically a superpower.",
@@ -7099,19 +6810,18 @@
     "id": "univ-hair-of-the-dog",
     "name": "Hair of the Dog",
     "type": "Perk",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Session (Requires Drink)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Pink Ticket",
       "Perk",
       "Fatigue",
       "Recovery",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Take an alcoholic drink and audibly blame your ragged state on a hangover. Make a Moxie Overcome roll (Opposition Average +1) to clear Fatigue, Sleep Deprivation, or Hangover situation aspects and restore your baseline vigor for the rest of the act.",
     "flavor": "Carousel steals your sleep every night, so calling it a hangover and pouring a morning drink is the only cure that works.",
@@ -7122,21 +6832,20 @@
     "id": "univ-like-a-security-blanket",
     "name": "Like a Security Blanket",
     "type": "Perk",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Grit",
     "cost": "Passive (Trigger)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Pink Ticket",
       "Green Ticket",
       "Perk",
       "Buff",
       "Fear",
       "Aura",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Active while captured or during a Chase. As long as you hold any weapon—even a broken, empty, or improvised prop—you gain +2 to Grit Defend rolls against fear and mental attacks, and allies in your zone gain +1 to resist panic.",
     "flavor": "The rusting fireplace poker won't scratch an elder god, but gripping the iron keeps your hands—and your friends' nerves—from shaking.",
@@ -7147,20 +6856,19 @@
     "id": "univ-dead-nerves",
     "name": "Dead Nerves",
     "type": "Perk",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Grit",
     "cost": "Passive (Requires Dead Status)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Pink Ticket",
       "Perk",
       "Undead",
       "Pain Immunity",
       "Endurance",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "While operating under a 'Dead' or post-mortem status condition, you feel no physical pain, need neither food, water, nor breathable air, and gain +2 to Grit Defend rolls against physical torture, suffocation, or shock.",
     "flavor": "Dying was inconvenient, sure, but never flinching at a scalpel or a smoke-filled room has its perks.",
@@ -7171,20 +6879,19 @@
     "id": "univ-actually-im-a-veterinarian",
     "name": "Actually, I'm a Veterinarian",
     "type": "Rule",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "None",
     "cost": "Background Slot",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Bronze Ticket",
       "Background",
       "Rule",
       "Medical",
       "Animals",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Grants the 'Trained Veterinarian' Background Aspect. You ignore Archetype prerequisites when equipping medical-field Doctor tropes (such as Fluent in Medical Jargon) or animal-handling Adventurer tropes (such as Animal Whisperer), and gain +2 on triage rolls using improvised veterinary supplies.",
     "flavor": "I usually stitch up collies and barn horses, so hold still—human anatomy can't be that much trickier.",
@@ -7195,20 +6902,19 @@
     "id": "univ-my-grandmother-had-the-gift",
     "name": "My Grandmother Had the Gift...",
     "type": "Rule",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "None",
     "cost": "Background Slot",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Bronze Ticket",
       "Background",
       "Rule",
       "Occult",
       "Psychic",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Grants the 'Hereditary Second Sight' Background Aspect. You ignore Archetype restrictions when equipping qualifying Psychic or occult-intuition tropes, and once per storyline you may invoke your family folklore for a free eerie warning from the GM.",
     "flavor": "Nana kept iron nails over every doorframe and told me never to answer a knock that comes in threes.",
@@ -7219,20 +6925,19 @@
     "id": "univ-a-haunted-past",
     "name": "A Haunted Past",
     "type": "Rule",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "None",
     "cost": "Background Slot",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Bronze Ticket",
       "Background",
       "Rule",
       "Trauma",
       "Flashback",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Grants an unresolved pre-Carousel tragedy as a Background Aspect. You may equip grief, ghost, or trauma-linked tropes regardless of Archetype, and whenever the GM compels your past via a flashback or haunting, gain +1 extra Fate Point or a free invoke toward resolving the threat.",
     "flavor": "You came to Carousel hoping to leave the wreckage behind, only to discover the town builds whole sets out of your worst memories.",
@@ -7243,20 +6948,19 @@
     "id": "univ-amateur-paranormal-investigator",
     "name": "Amateur Paranormal Investigator",
     "type": "Rule",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "None",
     "cost": "Background Slot",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Bronze Ticket",
       "Background",
       "Rule",
       "Investigation",
       "Ghost Hunting",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Grants the 'Weekend Ghost Hunter' Background Aspect. You may equip supernatural-investigation tropes from Scholar, Psychic, or Film Buff lists without Archetype prerequisites, and gain +2 to Savvy rolls using EMF meters, camcorders, or urban-exploration gear.",
     "flavor": "Everybody laughed at your low-budget basement podcast until the EMF needle pinned red in a real haunted house.",
@@ -7267,20 +6971,19 @@
     "id": "univ-the-second-choice",
     "name": "The Second Choice",
     "type": "Rule",
-    "archetype": "Universal",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "None",
     "cost": "Background Slot",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
-      "Universal",
       "Bronze Ticket",
       "Background",
       "Rule",
       "Underdog",
       "Finale",
-      "Player Trope"
+      "Player Trope",
+      "General"
     ],
     "description": "Grants the 'Backup Chosen One' Background Aspect. You may equip underdog or reluctant-hero tropes across Archetypes; if the storyline's primary lead is Taken Out or incapacitated before the Finale, you immediately gain a free invoke on 'My Turn to Step Up' for the final confrontation.",
     "flavor": "The prophecy wasn't written with your name at the top, which only means you're still standing when the first pick falls.",
@@ -7291,11 +6994,10 @@
     "id": "minor-oblivious-bystander",
     "name": "Oblivious Bystander",
     "type": "Rule",
-    "archetype": "Minor Archetype",
+    "archetype": "General",
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Passive (Requires Performance)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Minor Archetypes",
@@ -7305,7 +7007,8 @@
       "Stealth",
       "Acting",
       "Player Trope",
-      "Minor Archetype"
+      "Minor Archetype",
+      "General"
     ],
     "description": "Usable by Minor Archetypes (Film Buff, Hysteric, Wallflower). As long as you convincingly act completely unaware of the monster and pass a Moxie roll if directly tested, antagonists are bound by cinematic framing and cannot attack you until you acknowledge the threat.",
     "flavor": "Keep humming, keep wiping the counter, and whatever you do, don't look at the reflection dripping from the ceiling.",
@@ -7320,7 +7023,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Scene (Requires Consumable)",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "White Ticket",
@@ -7343,7 +7045,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "1/Scene",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Pink Ticket",
@@ -7368,7 +7069,6 @@
     "aspect": "",
     "statUsed": "Moxie",
     "cost": "Passive",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Pink Ticket",
@@ -7393,7 +7093,6 @@
     "aspect": "",
     "statUsed": "Savvy",
     "cost": "1 Fate Point",
-    "status": "reference",
     "source": "The Game at Carousel (Book Canon)",
     "tags": [
       "Purple Ticket",

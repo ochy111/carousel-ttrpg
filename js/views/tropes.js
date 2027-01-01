@@ -1,5 +1,5 @@
 /**
- * Trope Compendium ("The Ticket Booth") — Card & Table Views + CRUD + Print Card.
+ * Trope Compendium ("The Ticket Booth") — Archetype-first Card & Table Views + CRUD + Print Card.
  */
 import {
   STATS,
@@ -14,25 +14,60 @@ import {
 const CANONICAL_TYPES = Object.keys(TICKET_TYPES);
 const STAT_OPTIONS = [...STATS.map((s) => s.label), 'Any', 'None'];
 
+const CORE_ARCHETYPES = new Set([
+  'Athlete',
+  'Bruiser',
+  'Comedian',
+  'Doctor',
+  'Eye Candy',
+  'Film Buff',
+  'Final Girl',
+  'Hysteric',
+  'Outsider',
+  'Psychic',
+  'Scholar',
+  'Soldier',
+  'Wallflower',
+]);
+
 const state = {
   viewMode: 'cards', // 'cards' | 'table'
   scope: 'all', // 'all' | 'player' | 'enemy'
-  type: 'All',
-  search: '',
   archetype: 'All',
+  type: 'All',
   aspect: 'All',
   statUsed: 'All',
-  status: 'All',
-  sortBy: 'name',
+  search: '',
+  sortBy: 'archetype',
   sortDir: 'asc',
   pageSize: 48,
   visibleCount: 48,
 };
 
-function getStatusMeta(status) {
-  if (status === 'confirmed') return { cls: 'badge-confirmed', label: 'Confirmed Card' };
-  if (status === 'reference') return { cls: 'badge-reference', label: 'Book Canon' };
-  return { cls: 'badge-draft', label: 'Draft' };
+function normalizeArch(arch) {
+  const clean = String(arch || '').trim();
+  if (!clean || clean === 'Universal' || clean === 'Minor Archetype' || clean === 'Minor') {
+    return 'General';
+  }
+  return clean;
+}
+
+function archetypeOrderRank(name) {
+  if (CORE_ARCHETYPES.has(name)) return 0;
+  if (name === 'General') return 2;
+  if (name === 'Enemy') return 3;
+  return 1; // Advanced / custom archetypes
+}
+
+function compareArchetypes(a, b) {
+  const ra = archetypeOrderRank(a);
+  const rb = archetypeOrderRank(b);
+  if (ra !== rb) return ra - rb;
+  return a.localeCompare(b);
+}
+
+function archetypeDisplayLabel(name) {
+  return name === 'General' ? 'General Tropes' : name;
 }
 
 function renderParagraphs(text) {
@@ -95,7 +130,7 @@ function buildPrintableTropeHtml(tropesList) {
             </div>
             <div class="print-ticket-meta-cell">
               <small>Archetype</small>
-              <strong>${escapeHtml(t.archetype || 'Universal')}</strong>
+              <strong>${escapeHtml(archetypeDisplayLabel(normalizeArch(t.archetype)))}</strong>
             </div>
             <div class="print-ticket-meta-cell">
               <small>Aspect</small>
@@ -130,13 +165,15 @@ function clearTropeRouteId() {
 function openTropeFormModal(ctx, existing = null) {
   const isEdit = Boolean(existing);
   const archetypes = ctx.store.list('archetypes');
+  const allTropes = ctx.store.list('tropes');
   const archetypeChoices = Array.from(
     new Set([
-      'Universal',
       ...archetypes.map((a) => a.shortName || a.name).filter(Boolean),
-      ...(existing?.archetype ? [existing.archetype] : []),
+      ...allTropes.map((t) => normalizeArch(t.archetype)),
+      'General',
+      'Enemy',
     ])
-  );
+  ).sort(compareArchetypes);
 
   const curMechanic = existing?.mechanicTag || '';
   const hasCustomMechanic = curMechanic && curMechanic !== 'd6-stat-drop';
@@ -154,6 +191,21 @@ function openTropeFormModal(ctx, existing = null) {
         </div>
 
         <div class="field">
+          <label class="field-label" for="trope-archetype">Archetype</label>
+          <input
+            id="trope-archetype"
+            class="input"
+            type="text"
+            list="trope-archetype-datalist"
+            placeholder="Archetype name or General"
+            value="${escapeHtml(normalizeArch(existing?.archetype || 'General'))}"
+          />
+          <datalist id="trope-archetype-datalist">
+            ${archetypeChoices.map((c) => `<option value="${escapeHtml(c)}"></option>`).join('')}
+          </datalist>
+        </div>
+
+        <div class="field">
           <label class="field-label" for="trope-type">Ticket Type</label>
           <select id="trope-type" class="select">
             ${CANONICAL_TYPES.map((type) => {
@@ -161,21 +213,6 @@ function openTropeFormModal(ctx, existing = null) {
               return `<option value="${escapeHtml(type)}"${(existing?.type || 'Insight') === type ? ' selected' : ''}>${escapeHtml(type)} (${escapeHtml(info.ticket)})</option>`;
             }).join('')}
           </select>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="trope-archetype">Archetype</label>
-          <input
-            id="trope-archetype"
-            class="input"
-            type="text"
-            list="trope-archetype-datalist"
-            placeholder="Universal or Archetype name"
-            value="${escapeHtml(existing?.archetype || 'Universal')}"
-          />
-          <datalist id="trope-archetype-datalist">
-            ${archetypeChoices.map((c) => `<option value="${escapeHtml(c)}"></option>`).join('')}
-          </datalist>
         </div>
 
         <div class="field">
@@ -198,20 +235,11 @@ function openTropeFormModal(ctx, existing = null) {
         </div>
 
         <div class="field">
-          <label class="field-label" for="trope-status">Status</label>
-          <select id="trope-status" class="select">
-            <option value="confirmed"${existing?.status === 'confirmed' ? ' selected' : ''}>Confirmed Tabletop Card</option>
-            <option value="reference"${existing?.status === 'reference' ? ' selected' : ''}>Book Canon (Fate Adaptation)</option>
-            <option value="draft"${!existing || existing.status === 'draft' ? ' selected' : ''}>Draft / Homebrew</option>
-          </select>
-        </div>
-
-        <div class="field">
           <label class="field-label" for="trope-source">Source</label>
           <input id="trope-source" class="input" type="text" placeholder="e.g., Tabletop Card, Homebrew" value="${escapeHtml(existing?.source || 'Homebrew')}" />
         </div>
 
-        <div class="field">
+        <div class="field span-2">
           <label class="field-label" for="trope-mechanic">Special Mechanic Tag</label>
           <select id="trope-mechanic" class="select">
             <option value=""${!curMechanic ? ' selected' : ''}>None (Standard Ticket)</option>
@@ -270,6 +298,12 @@ function openTropeFormModal(ctx, existing = null) {
           .map((line) => line.trim())
           .filter(Boolean);
 
+        const tags = modalEl
+          .querySelector('#trope-tags')
+          .value.split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
+
         let id = existing?.id;
         if (!id) {
           const baseId = slugify(name);
@@ -280,22 +314,18 @@ function openTropeFormModal(ctx, existing = null) {
           }
         }
 
-        const tags = modalEl
-          .querySelector('#trope-tags')
-          .value.split(',')
-          .map((t) => t.trim())
-          .filter(Boolean);
+        const cleanExisting = existing ? { ...existing } : {};
+        delete cleanExisting.status;
 
         const saved = ctx.store.upsert('tropes', {
-          ...(existing || {}),
+          ...cleanExisting,
           id,
           name,
           type: modalEl.querySelector('#trope-type').value,
-          archetype: modalEl.querySelector('#trope-archetype').value.trim() || 'Universal',
+          archetype: normalizeArch(modalEl.querySelector('#trope-archetype').value),
           aspect: modalEl.querySelector('#trope-aspect').value.trim(),
           statUsed: modalEl.querySelector('#trope-stat').value,
           cost: modalEl.querySelector('#trope-cost').value.trim(),
-          status: modalEl.querySelector('#trope-status').value,
           source: modalEl.querySelector('#trope-source').value.trim(),
           tags,
           mechanicTag: modalEl.querySelector('#trope-mechanic').value,
@@ -316,6 +346,7 @@ function openTropeFormModal(ctx, existing = null) {
 function openTropeDetailModal(ctx, trope) {
   const ticketMeta = TICKET_TYPES[trope.type];
   const ticketCls = getTicketClass(trope.type);
+  const archLabel = archetypeDisplayLabel(normalizeArch(trope.archetype));
 
   const modalHtml = `
     <div class="modal-header">
@@ -343,7 +374,7 @@ function openTropeDetailModal(ctx, trope) {
           </div>
           <div class="cinema-meta-cell">
             <span class="cinema-meta-label">ARCHETYPE</span>
-            <span class="cinema-meta-value">${escapeHtml(trope.archetype || 'Universal')}</span>
+            <span class="cinema-meta-value">${escapeHtml(archLabel)}</span>
           </div>
           <div class="cinema-meta-cell">
             <span class="cinema-meta-label">ASPECT</span>
@@ -358,10 +389,8 @@ function openTropeDetailModal(ctx, trope) {
         ${renderCardDivider()}
 
         <div class="row wrap" style="gap:0.4rem;">
-          <span class="badge ${getStatusMeta(trope.status).cls}">
-            ${getStatusMeta(trope.status).label}
-          </span>
-          ${trope.cost ? `<span class="badge badge-reference">Cost: ${escapeHtml(trope.cost)}</span>` : `<span class="badge">Passive / No Cost</span>`}
+          <span class="ticket-badge ${ticketCls}">${escapeHtml(trope.type)}</span>
+          ${trope.cost ? `<span class="badge ticket-neutral">Cost: ${escapeHtml(trope.cost)}</span>` : `<span class="badge">Passive / No Cost</span>`}
           ${trope.source ? `<span class="badge">${escapeHtml(trope.source)}</span>` : ''}
         </div>
         ${
@@ -434,12 +463,13 @@ function openTropeDetailModal(ctx, trope) {
         while (ctx.store.get('tropes', newId)) {
           newId = `${slugify(copyName)}-${n++}`;
         }
+        const clone = structuredClone(trope);
+        delete clone.status;
         const copy = ctx.store.upsert('tropes', {
-          ...structuredClone(trope),
+          ...clone,
           id: newId,
           name: copyName,
-          status: 'draft',
-          source: 'Duplicated Draft',
+          source: 'Homebrew',
         });
         ctx.toast(`Duplicated as “${copy.name}”.`, 'success');
         openTropeFormModal(ctx, copy);
@@ -459,31 +489,13 @@ function openTropeDetailModal(ctx, trope) {
 
 export function render(container, ctx, params) {
   const allTropes = ctx.store.list('tropes');
-  const archetypes = ctx.store.list('archetypes');
-
-  const archetypeNames = Array.from(
-    new Set([
-      'Universal',
-      ...archetypes.map((a) => a.shortName || a.name).filter(Boolean),
-      ...allTropes.map((t) => t.archetype).filter(Boolean),
-    ])
-  ).sort((a, b) => {
-    if (a === 'Universal') return -1;
-    if (b === 'Universal') return 1;
-    return a.localeCompare(b);
-  });
 
   const aspectNames = Array.from(
     new Set(allTropes.map((t) => (t.aspect || '').trim()).filter(Boolean))
   ).sort((a, b) => a.localeCompare(b));
 
-  const playerCount = allTropes.filter((t) => t.archetype !== 'Enemy').length;
-  const enemyCount = allTropes.filter((t) => t.archetype === 'Enemy').length;
-
-  const typeCounts = CANONICAL_TYPES.reduce((acc, type) => {
-    acc[type] = allTropes.filter((t) => t.type === type).length;
-    return acc;
-  }, {});
+  const playerCount = allTropes.filter((t) => normalizeArch(t.archetype) !== 'Enemy').length;
+  const enemyCount = allTropes.filter((t) => normalizeArch(t.archetype) === 'Enemy').length;
 
   container.innerHTML = `
     <div class="container">
@@ -491,7 +503,7 @@ export function render(container, ctx, params) {
         <div>
           <h1 class="page-title">The Ticket Booth</h1>
           <p class="page-subtitle">
-            Browse, filter, print, and homebrew ${allTropes.length} Carousel Trope tickets across all seven canonical cinema ticket colors.
+            Browse, filter, print, and homebrew ${allTropes.length} Carousel Trope tickets organized by Archetype.
           </p>
         </div>
         <div class="page-actions">
@@ -507,8 +519,8 @@ export function render(container, ctx, params) {
         </div>
       </header>
 
-      <!-- Player vs Enemy Scope Tabs + Ticket Type Legend -->
-      <section class="panel stack" style="margin-bottom:1rem;padding:0.85rem 1rem;gap:0.7rem;" aria-label="Ticket Type Filters">
+      <!-- Scope Tabs + Archetype Quick-Filter Bar -->
+      <section class="panel stack" style="margin-bottom:1rem;padding:0.85rem 1rem;gap:0.7rem;" aria-label="Archetype Filters">
         <div class="row-between wrap" style="gap:0.5rem;">
           <div class="tabs" style="margin-bottom:0;border-bottom:none;" id="trope-scope-tabs">
             <button type="button" class="tab-btn${state.scope === 'all' ? ' active' : ''}" data-scope="all">
@@ -524,41 +536,10 @@ export function render(container, ctx, params) {
           <span class="muted mono" id="trope-match-count" style="font-size:0.8rem;white-space:nowrap;"></span>
         </div>
 
-        <div class="row wrap" style="gap:0.45rem;" id="trope-type-pills">
-          <button
-            type="button"
-            class="ticket-badge ticket-neutral"
-            data-type-pill="All"
-            style="cursor:pointer;${state.type === 'All' ? 'outline:2px solid var(--brass);outline-offset:1px;' : 'opacity:0.75;'}"
-          >
-            All Types (${allTropes.length})
-          </button>
-          ${CANONICAL_TYPES.map((type) => {
-            const meta = TICKET_TYPES[type];
-            const active = state.type === type;
-            return `
-              <button
-                type="button"
-                class="ticket-badge ${getTicketClass(type)}"
-                data-type-pill="${escapeHtml(type)}"
-                title="${escapeHtml(meta.ticket)}: ${escapeHtml(meta.desc)}"
-                style="cursor:pointer;${active ? 'outline:2px solid var(--ink-strong);outline-offset:1px;' : 'opacity:0.78;'}"
-              >
-                ${escapeHtml(type)} (${typeCounts[type] || 0})
-              </button>
-            `;
-          }).join('')}
-        </div>
-        <div id="trope-type-desc" class="muted" style="font-size:0.78rem;">
-          ${
-            state.type !== 'All' && TICKET_TYPES[state.type]
-              ? `<strong>${escapeHtml(state.type)} (${escapeHtml(TICKET_TYPES[state.type].ticket)}):</strong> ${escapeHtml(TICKET_TYPES[state.type].desc)}`
-              : 'Click any ticket color above to filter by Trope category, or click any #tag on a card to search by tag.'
-          }
-        </div>
+        <div class="row wrap" style="gap:0.45rem;" id="trope-archetype-pills"></div>
       </section>
 
-      <!-- Filter Bar -->
+      <!-- Secondary Filter Bar -->
       <div class="filter-bar">
         <input
           id="trope-filter-search"
@@ -567,14 +548,12 @@ export function render(container, ctx, params) {
           placeholder="Search tropes, #tags, aspects, mechanics…"
           value="${escapeHtml(state.search)}"
         />
-        <select id="trope-filter-archetype" class="select" aria-label="Filter by archetype">
-          <option value="All"${state.archetype === 'All' ? ' selected' : ''}>All Archetypes</option>
-          ${archetypeNames
-            .map(
-              (name) =>
-                `<option value="${escapeHtml(name)}"${state.archetype === name ? ' selected' : ''}>${escapeHtml(name)}</option>`
-            )
-            .join('')}
+        <select id="trope-filter-type" class="select" aria-label="Filter by ticket type">
+          <option value="All"${state.type === 'All' ? ' selected' : ''}>All Ticket Types</option>
+          ${CANONICAL_TYPES.map((type) => {
+            const meta = TICKET_TYPES[type];
+            return `<option value="${escapeHtml(type)}"${state.type === type ? ' selected' : ''}>${escapeHtml(type)} (${escapeHtml(meta.ticket)})</option>`;
+          }).join('')}
         </select>
         <select id="trope-filter-aspect" class="select" aria-label="Filter by aspect">
           <option value="All"${state.aspect === 'All' ? ' selected' : ''}>All Aspects (${aspectNames.length})</option>
@@ -591,12 +570,6 @@ export function render(container, ctx, params) {
             (st) => `<option value="${escapeHtml(st)}"${state.statUsed === st ? ' selected' : ''}>${escapeHtml(st)}</option>`
           ).join('')}
         </select>
-        <select id="trope-filter-status" class="select" aria-label="Filter by status">
-          <option value="All"${state.status === 'All' ? ' selected' : ''}>All Statuses</option>
-          <option value="confirmed"${state.status === 'confirmed' ? ' selected' : ''}>Confirmed Tabletop</option>
-          <option value="reference"${state.status === 'reference' ? ' selected' : ''}>Book Canon</option>
-          <option value="draft"${state.status === 'draft' ? ' selected' : ''}>Draft</option>
-        </select>
       </div>
 
       <div id="tropes-content-host"></div>
@@ -604,26 +577,85 @@ export function render(container, ctx, params) {
   `;
 
   const host = container.querySelector('#tropes-content-host');
+  const pillsHost = container.querySelector('#trope-archetype-pills');
   const countEl = container.querySelector('#trope-match-count');
   const searchInput = container.querySelector('#trope-filter-search');
-  const archSelect = container.querySelector('#trope-filter-archetype');
+  const typeSelect = container.querySelector('#trope-filter-type');
   const aspectSelect = container.querySelector('#trope-filter-aspect');
   const statSelect = container.querySelector('#trope-filter-stat');
-  const statusSelect = container.querySelector('#trope-filter-status');
-  const typeDescEl = container.querySelector('#trope-type-desc');
+
+  function getScopedTropes() {
+    return ctx.store.list('tropes').filter((t) => {
+      const arch = normalizeArch(t.archetype);
+      if (state.scope === 'player' && arch === 'Enemy') return false;
+      if (state.scope === 'enemy' && arch !== 'Enemy') return false;
+      return true;
+    });
+  }
+
+  function renderArchetypePills() {
+    const scoped = getScopedTropes();
+    const counts = new Map();
+    scoped.forEach((t) => {
+      const a = normalizeArch(t.archetype);
+      counts.set(a, (counts.get(a) || 0) + 1);
+    });
+
+    const archList = Array.from(counts.keys()).sort(compareArchetypes);
+    if (state.archetype !== 'All' && !counts.has(state.archetype)) {
+      state.archetype = 'All';
+    }
+
+    pillsHost.innerHTML = `
+      <button
+        type="button"
+        class="ticket-badge ticket-neutral"
+        data-arch-pill="All"
+        style="cursor:pointer;${state.archetype === 'All' ? 'outline:2px solid var(--brass);outline-offset:1px;opacity:1;' : 'opacity:0.76;'}"
+      >
+        All (${scoped.length})
+      </button>
+      ${archList
+        .map((arch) => {
+          const active = state.archetype === arch;
+          const isGeneral = arch === 'General';
+          const isEnemy = arch === 'Enemy';
+          const badgeCls = isEnemy ? 'ticket-action' : isGeneral ? 'ticket-rule' : 'ticket-neutral';
+          return `
+            <button
+              type="button"
+              class="ticket-badge ${badgeCls}"
+              data-arch-pill="${escapeHtml(arch)}"
+              style="cursor:pointer;${active ? 'outline:2px solid var(--ink-strong);outline-offset:1px;opacity:1;' : 'opacity:0.8;'}"
+            >
+              ${escapeHtml(archetypeDisplayLabel(arch))} (${counts.get(arch)})
+            </button>
+          `;
+        })
+        .join('')}
+    `;
+
+    pillsHost.querySelectorAll('[data-arch-pill]').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const val = pill.getAttribute('data-arch-pill');
+        state.archetype = state.archetype === val && val !== 'All' ? 'All' : val;
+        state.visibleCount = state.pageSize;
+        renderArchetypePills();
+        renderContent();
+      });
+    });
+  }
 
   function getFilteredTropes() {
     const q = state.search.trim().replace(/^#/, '').toLowerCase();
-    const list = ctx.store.list('tropes').filter((t) => {
-      if (state.scope === 'player' && t.archetype === 'Enemy') return false;
-      if (state.scope === 'enemy' && t.archetype !== 'Enemy') return false;
+    const list = getScopedTropes().filter((t) => {
+      const arch = normalizeArch(t.archetype);
+      if (state.archetype !== 'All' && arch !== state.archetype) return false;
       if (state.type !== 'All' && t.type !== state.type) return false;
-      if (state.archetype !== 'All' && (t.archetype || 'Universal') !== state.archetype) return false;
       if (state.aspect !== 'All' && (t.aspect || '') !== state.aspect) return false;
       if (state.statUsed !== 'All' && (t.statUsed || 'None') !== state.statUsed) return false;
-      if (state.status !== 'All' && t.status !== state.status) return false;
       if (q) {
-        const hay = `${t.name} ${t.type} ${t.archetype} ${t.aspect} ${t.statUsed} ${t.cost} ${t.description} ${t.flavor} ${(t.tags || []).join(' ')} ${(t.difficultyLevels || []).join(' ')}`.toLowerCase();
+        const hay = `${t.name} ${t.type} ${arch} ${t.aspect} ${t.statUsed} ${t.cost} ${t.description} ${t.flavor} ${(t.tags || []).join(' ')} ${(t.difficultyLevels || []).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -631,35 +663,18 @@ export function render(container, ctx, params) {
 
     const dir = state.sortDir === 'desc' ? -1 : 1;
     list.sort((a, b) => {
-      // Keep user's confirmed tabletop cards pinned to top when sorting by name ascending & unfiltered
-      if (state.sortBy === 'name' && state.sortDir === 'asc' && state.status === 'All') {
-        const ac = a.status === 'confirmed' ? 0 : 1;
-        const bc = b.status === 'confirmed' ? 0 : 1;
-        if (ac !== bc) return ac - bc;
+      if (state.sortBy === 'archetype') {
+        const cmp = compareArchetypes(normalizeArch(a.archetype), normalizeArch(b.archetype));
+        if (cmp !== 0) return cmp * dir;
+        return String(a.name || '').localeCompare(String(b.name || ''));
       }
       const av = String(a[state.sortBy] || '').toLowerCase();
       const bv = String(b[state.sortBy] || '').toLowerCase();
-      return av.localeCompare(bv) * dir;
+      const cmp = av.localeCompare(bv) * dir;
+      if (cmp !== 0) return cmp;
+      return String(a.name || '').localeCompare(String(b.name || ''));
     });
     return list;
-  }
-
-  function updateTypePillStyles() {
-    container.querySelectorAll('[data-type-pill]').forEach((pill) => {
-      const val = pill.getAttribute('data-type-pill');
-      const active = val === state.type;
-      pill.style.outline = active
-        ? val === 'All'
-          ? '2px solid var(--brass)'
-          : '2px solid var(--ink-strong)'
-        : 'none';
-      pill.style.outlineOffset = '1px';
-      pill.style.opacity = active ? '1' : '0.74';
-    });
-    typeDescEl.innerHTML =
-      state.type !== 'All' && TICKET_TYPES[state.type]
-        ? `<strong>${escapeHtml(state.type)} (${escapeHtml(TICKET_TYPES[state.type].ticket)}):</strong> ${escapeHtml(TICKET_TYPES[state.type].desc)}`
-        : 'Click any ticket color above to filter by Trope category.';
   }
 
   function renderContent() {
@@ -679,22 +694,20 @@ export function render(container, ctx, params) {
       `;
       host.querySelector('#btn-clear-trope-filters')?.addEventListener('click', () => {
         state.scope = 'all';
-        state.type = 'All';
-        state.search = '';
         state.archetype = 'All';
+        state.type = 'All';
         state.aspect = 'All';
         state.statUsed = 'All';
-        state.status = 'All';
+        state.search = '';
         state.visibleCount = state.pageSize;
         searchInput.value = '';
-        archSelect.value = 'All';
+        typeSelect.value = 'All';
         aspectSelect.value = 'All';
         statSelect.value = 'All';
-        statusSelect.value = 'All';
         container.querySelectorAll('[data-scope]').forEach((b) => {
           b.classList.toggle('active', b.getAttribute('data-scope') === 'all');
         });
-        updateTypePillStyles();
+        renderArchetypePills();
         renderContent();
       });
       host.querySelector('#btn-empty-new-trope')?.addEventListener('click', () => openTropeFormModal(ctx));
@@ -708,32 +721,27 @@ export function render(container, ctx, params) {
           <table class="trope-table">
             <thead>
               <tr>
-                <th data-sort="name" style="cursor:pointer;">Name${sortArrow('name')}</th>
-                <th data-sort="type" style="cursor:pointer;">Type${sortArrow('type')}</th>
                 <th data-sort="archetype" style="cursor:pointer;">Archetype${sortArrow('archetype')}</th>
+                <th data-sort="name" style="cursor:pointer;">Name${sortArrow('name')}</th>
                 <th data-sort="aspect" style="cursor:pointer;">Aspect${sortArrow('aspect')}</th>
+                <th data-sort="type" style="cursor:pointer;">Type${sortArrow('type')}</th>
                 <th data-sort="statUsed" style="cursor:pointer;">Stat Used${sortArrow('statUsed')}</th>
                 <th data-sort="cost" style="cursor:pointer;">Cost${sortArrow('cost')}</th>
-                <th data-sort="status" style="cursor:pointer;">Status${sortArrow('status')}</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               ${filtered
-                .map(
-                  (t) => `
+                .map((t) => {
+                  const archLabel = archetypeDisplayLabel(normalizeArch(t.archetype));
+                  return `
                     <tr data-row-trope="${escapeHtml(t.id)}" style="cursor:pointer;">
+                      <td><strong>${escapeHtml(archLabel)}</strong></td>
                       <td class="trope-name-cell">${escapeHtml(t.name)}</td>
-                      <td><span class="ticket-badge ${getTicketClass(t.type)}">${escapeHtml(t.type)}</span></td>
-                      <td>${escapeHtml(t.archetype || 'Universal')}</td>
                       <td class="muted">${escapeHtml(t.aspect || '---')}</td>
+                      <td><span class="ticket-badge ${getTicketClass(t.type)}">${escapeHtml(t.type)}</span></td>
                       <td class="mono">${escapeHtml(t.statUsed || '—')}</td>
                       <td class="muted" style="font-size:0.8rem;">${escapeHtml(t.cost || 'Passive')}</td>
-                      <td>
-                        <span class="badge ${getStatusMeta(t.status).cls}">
-                          ${getStatusMeta(t.status).label}
-                        </span>
-                      </td>
                       <td>
                         <div class="row" style="gap:0.35rem;">
                           ${
@@ -746,8 +754,8 @@ export function render(container, ctx, params) {
                         </div>
                       </td>
                     </tr>
-                  `
-                )
+                  `;
+                })
                 .join('')}
             </tbody>
           </table>
@@ -782,10 +790,20 @@ export function render(container, ctx, params) {
           ${visible
             .map((t) => {
               const ticketCls = getTicketClass(t.type);
-              const statusMeta = getStatusMeta(t.status);
-              const extraTags = (t.tags || []).filter(
-                (tg) => tg && tg !== t.type && tg !== t.archetype && tg !== t.aspect && tg !== 'Player Trope'
-              ).slice(0, 4);
+              const normArch = normalizeArch(t.archetype);
+              const archLabel = archetypeDisplayLabel(normArch);
+              const extraTags = (t.tags || [])
+                .filter(
+                  (tg) =>
+                    tg &&
+                    tg !== t.type &&
+                    tg !== t.archetype &&
+                    tg !== normArch &&
+                    tg !== t.aspect &&
+                    tg !== 'Player Trope' &&
+                    tg !== 'Tabletop Card'
+                )
+                .slice(0, 4);
               return `
                 <article class="cinema-card ${ticketCls}">
                   <div class="cinema-card-header">
@@ -801,7 +819,7 @@ export function render(container, ctx, params) {
                     </div>
                     <div class="cinema-meta-cell">
                       <span class="cinema-meta-label">ARCHETYPE</span>
-                      <span class="cinema-meta-value">${escapeHtml(t.archetype || 'Universal')}</span>
+                      <span class="cinema-meta-value">${escapeHtml(archLabel)}</span>
                     </div>
                     <div class="cinema-meta-cell">
                       <span class="cinema-meta-label">ASPECT</span>
@@ -817,7 +835,6 @@ export function render(container, ctx, params) {
 
                   <div class="row wrap" style="gap:0.35rem;">
                     <span class="ticket-badge ${ticketCls}">${escapeHtml(t.type)}</span>
-                    <span class="badge ${statusMeta.cls}">${statusMeta.label}</span>
                     ${t.cost ? `<span class="badge ticket-neutral">Cost: ${escapeHtml(t.cost)}</span>` : ''}
                     ${extraTags.map((tg) => `<button type="button" class="badge ticket-neutral" data-tag-click="${escapeHtml(tg)}" style="cursor:pointer;font-size:0.68rem;">#${escapeHtml(tg)}</button>`).join('')}
                   </div>
@@ -920,6 +937,7 @@ export function render(container, ctx, params) {
     });
   }
 
+  renderArchetypePills();
   renderContent();
 
   // Wire view toggle tabs
@@ -944,17 +962,7 @@ export function render(container, ctx, params) {
       container.querySelectorAll('[data-scope]').forEach((b) => {
         b.classList.toggle('active', b.getAttribute('data-scope') === state.scope);
       });
-      renderContent();
-    });
-  });
-
-  // Wire ticket type quick-filter pills
-  container.querySelectorAll('[data-type-pill]').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const val = pill.getAttribute('data-type-pill');
-      state.type = state.type === val && val !== 'All' ? 'All' : val;
-      state.visibleCount = state.pageSize;
-      updateTypePillStyles();
+      renderArchetypePills();
       renderContent();
     });
   });
@@ -965,8 +973,8 @@ export function render(container, ctx, params) {
     state.visibleCount = state.pageSize;
     renderContent();
   });
-  archSelect.addEventListener('change', () => {
-    state.archetype = archSelect.value;
+  typeSelect.addEventListener('change', () => {
+    state.type = typeSelect.value;
     state.visibleCount = state.pageSize;
     renderContent();
   });
@@ -977,11 +985,6 @@ export function render(container, ctx, params) {
   });
   statSelect.addEventListener('change', () => {
     state.statUsed = statSelect.value;
-    state.visibleCount = state.pageSize;
-    renderContent();
-  });
-  statusSelect.addEventListener('change', () => {
-    state.status = statusSelect.value;
     state.visibleCount = state.pageSize;
     renderContent();
   });
