@@ -54,7 +54,7 @@ class CarouselStore {
     const results = await Promise.all(
       COLLECTIONS.map(async (col) => {
         try {
-          const res = await fetch(`./data/${col}.json`, { cache: 'no-store' });
+          const res = await fetch(`./data/${col}.json?t=${Date.now()}`, { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return [col, await res.json()];
         } catch (err) {
