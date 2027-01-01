@@ -835,16 +835,14 @@ function renderSheet(container, ctx, id) {
                         .map(
                           (t) => `
                         <article class="cinema-card ${getTicketClass(t.type)}" style="padding:0.9rem 1rem;">
-                          <div class="cinema-card-header" style="margin-bottom:0.55rem;">
-                            ${renderTicketOrnament()}
-                            <a href="#/tropes/${encodeURIComponent(t.id)}" style="color:inherit;text-decoration:none;">${escapeHtml(t.name)}</a>
-                            ${renderTicketOrnament()}
-                          </div>
-                          <div class="row wrap" style="gap:0.35rem;margin-bottom:0.55rem;">
+                          <div class="cinema-card-header" style="margin-bottom:0.35rem;">
+                            <a href="#/tropes/${encodeURIComponent(t.id)}" class="cinema-card-title" style="font-size:1.15rem;text-decoration:none;">${escapeHtml(t.name)}</a>
                             <span class="ticket-badge ${getTicketClass(t.type)}">${escapeHtml(t.type)}</span>
+                          </div>
+                          <div class="row wrap" style="gap:0.35rem;">
                             ${t.aspect ? `<span class="badge ticket-neutral">Aspect: ${escapeHtml(t.aspect)}</span>` : ''}
                             ${t.statUsed ? `<span class="badge ticket-neutral mono">Stat: ${escapeHtml(t.statUsed)}</span>` : ''}
-                            ${t.cost ? `<span class="badge badge-reference">Cost: ${escapeHtml(t.cost)}</span>` : ''}
+                            ${t.cost ? `<span class="badge ticket-neutral">Cost: ${escapeHtml(t.cost)}</span>` : ''}
                           </div>
                           ${renderCardDivider()}
                           <div class="cinema-body" style="font-size:0.88rem;">

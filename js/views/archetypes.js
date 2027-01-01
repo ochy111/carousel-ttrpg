@@ -14,19 +14,7 @@ import {
 const filterState = {
   search: '',
   category: 'All',
-  status: 'All',
 };
-
-function getStatusMeta(status) {
-  switch (status) {
-    case 'confirmed':
-      return { label: 'Confirmed Card', cls: 'badge-confirmed' };
-    case 'reference':
-      return { label: 'Novel Reference', cls: 'badge-reference' };
-    default:
-      return { label: 'Draft', cls: 'badge-draft' };
-  }
-}
 
 function renderParagraphs(text, maxParagraphs = 0) {
   if (!text) return '';
@@ -101,7 +89,7 @@ function openArchetypeFormModal(ctx, existing = null) {
           <input id="arch-short" class="input" type="text" required placeholder="e.g., Scholar" value="${escapeHtml(existing?.shortName || '')}" />
         </div>
 
-        <div class="field">
+        <div class="field span-2">
           <label class="field-label" for="arch-category">Category</label>
           <select id="arch-category" class="select">
             ${categories
@@ -111,20 +99,6 @@ function openArchetypeFormModal(ctx, existing = null) {
               )
               .join('')}
           </select>
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="arch-status">Status</label>
-          <select id="arch-status" class="select">
-            <option value="confirmed"${existing?.status === 'confirmed' ? ' selected' : ''}>Confirmed Tabletop Card</option>
-            <option value="reference"${existing?.status === 'reference' ? ' selected' : ''}>Novel Reference</option>
-            <option value="draft"${!existing || existing.status === 'draft' ? ' selected' : ''}>Draft / Homebrew</option>
-          </select>
-        </div>
-
-        <div class="field span-2">
-          <label class="field-label" for="arch-source">Source</label>
-          <input id="arch-source" class="input" type="text" placeholder="e.g., Tabletop Card, Novel Reference, Homebrew" value="${escapeHtml(existing?.source || 'Homebrew')}" />
         </div>
 
         <div class="field span-2">
@@ -163,18 +137,18 @@ function openArchetypeFormModal(ctx, existing = null) {
             `
           ).join('')}
         </div>
-        <span class="field-hint">Most confirmed starting Archetypes sum to Plot Armor 11.</span>
+        <span class="field-hint">Most starting Archetypes sum to Plot Armor 11.</span>
       </div>
 
       <div class="form-grid">
         <div class="field span-2">
-          <label class="field-label" for="arch-aspects">Canonical Aspects (comma-separated)</label>
-          <input id="arch-aspects" class="input" type="text" placeholder="e.g., Researcher, Strategist, Skeptic" value="${escapeHtml((existing?.aspects || []).join(', '))}" />
+          <label class="field-label" for="arch-aspects">Aspects (comma-separated)</label>
+          <input id="arch-aspects" class="input" type="text" placeholder="e.g., Researcher, Strategist, Sleuth" value="${escapeHtml((existing?.aspects || []).join(', '))}" />
         </div>
 
         <div class="field span-2">
-          <label class="field-label" for="arch-notes">GM / Homebrew Notes</label>
-          <textarea id="arch-notes" class="textarea" rows="3" placeholder="Tuning notes, balance ideas, or novel references...">${escapeHtml(existing?.notes || '')}</textarea>
+          <label class="field-label" for="arch-notes">Table Notes</label>
+          <textarea id="arch-notes" class="textarea" rows="3" placeholder="Optional house rules or character ideas...">${escapeHtml(existing?.notes || '')}</textarea>
         </div>
       </div>
     </form>
@@ -243,14 +217,16 @@ function openArchetypeFormModal(ctx, existing = null) {
           }
         }
 
+        const cleanExisting = existing ? { ...existing } : {};
+        delete cleanExisting.status;
+        delete cleanExisting.source;
+
         const saved = ctx.store.upsert('archetypes', {
-          ...(existing || {}),
+          ...cleanExisting,
           id,
           name,
           shortName,
           category: modalEl.querySelector('#arch-category').value,
-          status: modalEl.querySelector('#arch-status').value,
-          source: modalEl.querySelector('#arch-source').value.trim(),
           tagline: modalEl.querySelector('#arch-tagline').value.trim(),
           description: modalEl.querySelector('#arch-description').value.trim(),
           stats,
@@ -270,53 +246,27 @@ function openArchetypeFormModal(ctx, existing = null) {
 
 function openArchetypeDetailModal(ctx, archetype) {
   const plotArmor = computePlotArmor(archetype.stats);
-  const statusMeta = getStatusMeta(archetype.status);
   const linkedTropes = getLinkedTropes(ctx.store, archetype);
 
   const modalHtml = `
     <div class="modal-header">
       <div class="row wrap" style="gap:0.5rem;">
         <h2 class="serif">${escapeHtml(archetype.name)}</h2>
-        <span class="badge ${statusMeta.cls}">${statusMeta.label}</span>
         <span class="badge">${escapeHtml(archetype.category || 'Archetype')}</span>
+        <span class="plot-armor-badge mono">Plot Armor ${plotArmor}</span>
       </div>
       <button type="button" class="btn btn-icon btn-ghost" data-close-modal aria-label="Close modal">✕</button>
     </div>
 
     <div class="modal-body stack">
       <div class="cinema-card">
-        <div class="cinema-card-header">
-          ${renderTicketOrnament()}
-          <h3 class="cinema-card-title">${escapeHtml(archetype.name)}</h3>
-          ${renderTicketOrnament()}
-        </div>
-
-        <div class="cinema-meta-grid">
-          <div class="cinema-meta-cell">
-            <span class="cinema-meta-label">TYPE</span>
-            <span class="cinema-meta-value">—</span>
-          </div>
-          <div class="cinema-meta-cell">
-            <span class="cinema-meta-label">ARCHETYPE</span>
-            <span class="cinema-meta-value">${escapeHtml(archetype.shortName || archetype.name)}</span>
-          </div>
-          <div class="cinema-meta-cell">
-            <span class="cinema-meta-label">ASPECT</span>
-            <span class="cinema-meta-value">—</span>
-          </div>
-          <div class="cinema-meta-cell">
-            <span class="cinema-meta-label">PLOT ARMOR</span>
-            <span class="cinema-meta-value">${plotArmor}</span>
-          </div>
-        </div>
-
-        ${renderCardDivider()}
-
         <div class="cinema-body">
           ${renderParagraphs(archetype.description)}
         </div>
 
-        <div class="stack-sm" style="margin-top:0.35rem;">
+        ${renderCardDivider()}
+
+        <div class="stack-sm">
           ${renderStatBars(archetype.stats)}
         </div>
 
@@ -325,7 +275,7 @@ function openArchetypeDetailModal(ctx, archetype) {
             ? `
               <div class="row wrap" style="gap:0.4rem;margin-top:0.3rem;">
                 <span class="field-label" style="margin-right:0.25rem;">Aspects:</span>
-                ${archetype.aspects.map((asp) => `<span class="badge badge-reference">${escapeHtml(asp)}</span>`).join('')}
+                ${archetype.aspects.map((asp) => `<span class="badge">${escapeHtml(asp)}</span>`).join('')}
               </div>
             `
             : ''
@@ -335,15 +285,12 @@ function openArchetypeDetailModal(ctx, archetype) {
       </div>
 
       ${
-        archetype.source || archetype.notes
+        archetype.notes
           ? `
             <div class="panel stack-sm">
-              <div class="row-between wrap">
-                <span class="field-label">GM &amp; Homebrew Notes</span>
-                ${archetype.source ? `<span class="badge">${escapeHtml(archetype.source)}</span>` : ''}
-              </div>
+              <span class="field-label">Table Notes</span>
               <p style="font-size:0.87rem;color:var(--muted);">
-                ${escapeHtml(archetype.notes || 'No extra notes recorded yet.')}
+                ${escapeHtml(archetype.notes)}
               </p>
             </div>
           `
@@ -430,13 +377,14 @@ function openArchetypeDetailModal(ctx, archetype) {
         while (ctx.store.get('archetypes', newId)) {
           newId = `${slugify(copyShort)}-${n++}`;
         }
+        const clone = structuredClone(archetype);
+        delete clone.status;
+        delete clone.source;
         const copy = ctx.store.upsert('archetypes', {
-          ...structuredClone(archetype),
+          ...clone,
           id: newId,
           name: copyName,
           shortName: copyShort,
-          status: 'draft',
-          source: 'Duplicated Draft',
         });
         ctx.toast(`Duplicated as “${copy.name}”.`, 'success');
         openArchetypeFormModal(ctx, copy);
@@ -491,12 +439,6 @@ export function render(container, ctx, params) {
             )
             .join('')}
         </select>
-        <select id="arch-filter-status" class="select" aria-label="Filter by status">
-          <option value="All"${filterState.status === 'All' ? ' selected' : ''}>All Statuses</option>
-          <option value="confirmed"${filterState.status === 'confirmed' ? ' selected' : ''}>Confirmed Tabletop</option>
-          <option value="reference"${filterState.status === 'reference' ? ' selected' : ''}>Novel Reference</option>
-          <option value="draft"${filterState.status === 'draft' ? ' selected' : ''}>Draft</option>
-        </select>
         <span class="muted mono" id="arch-match-count" style="font-size:0.78rem;white-space:nowrap;"></span>
       </div>
 
@@ -508,15 +450,13 @@ export function render(container, ctx, params) {
   const countEl = container.querySelector('#arch-match-count');
   const searchInput = container.querySelector('#arch-filter-search');
   const catSelect = container.querySelector('#arch-filter-category');
-  const statusSelect = container.querySelector('#arch-filter-status');
 
   function renderCards() {
     const q = filterState.search.trim().toLowerCase();
     const filtered = ctx.store.list('archetypes').filter((a) => {
       if (filterState.category !== 'All' && a.category !== filterState.category) return false;
-      if (filterState.status !== 'All' && a.status !== filterState.status) return false;
       if (q) {
-        const hay = `${a.name} ${a.shortName} ${a.category} ${a.source} ${a.tagline} ${a.description} ${(a.aspects || []).join(' ')}`.toLowerCase();
+        const hay = `${a.name} ${a.shortName} ${a.category} ${a.tagline} ${a.description} ${(a.aspects || []).join(' ')}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -528,7 +468,7 @@ export function render(container, ctx, params) {
       gridHost.innerHTML = `
         <div class="empty-state">
           <h3>No Archetypes Match Your Filters</h3>
-          <p>Try widening your search or create a custom homebrew Archetype for your table.</p>
+          <p>Try widening your search or create a custom Archetype for your table.</p>
           <div class="row" style="justify-content:center;">
             <button type="button" class="btn" id="btn-clear-arch-filters">Clear Filters</button>
             <button type="button" class="btn btn-primary" id="btn-empty-new-arch">+ New Archetype</button>
@@ -538,10 +478,8 @@ export function render(container, ctx, params) {
       gridHost.querySelector('#btn-clear-arch-filters')?.addEventListener('click', () => {
         filterState.search = '';
         filterState.category = 'All';
-        filterState.status = 'All';
         searchInput.value = '';
         catSelect.value = 'All';
-        statusSelect.value = 'All';
         renderCards();
       });
       gridHost.querySelector('#btn-empty-new-arch')?.addEventListener('click', () => openArchetypeFormModal(ctx));
@@ -553,42 +491,21 @@ export function render(container, ctx, params) {
         ${filtered
           .map((a) => {
             const plotArmor = computePlotArmor(a.stats);
-            const statusMeta = getStatusMeta(a.status);
             const linkedCount = getLinkedTropes(ctx.store, a).length;
             return `
               <article class="cinema-card" data-arch-card="${escapeHtml(a.id)}">
                 <div class="cinema-card-header">
-                  ${renderTicketOrnament()}
                   <h3 class="cinema-card-title">${escapeHtml(a.name)}</h3>
-                  ${renderTicketOrnament()}
+                  <span class="plot-armor-badge mono">PA ${plotArmor}</span>
                 </div>
 
-                <div class="cinema-meta-grid">
-                  <div class="cinema-meta-cell">
-                    <span class="cinema-meta-label">TYPE</span>
-                    <span class="cinema-meta-value">—</span>
-                  </div>
-                  <div class="cinema-meta-cell">
-                    <span class="cinema-meta-label">ARCHETYPE</span>
-                    <span class="cinema-meta-value">${escapeHtml(a.shortName || a.name)}</span>
-                  </div>
-                  <div class="cinema-meta-cell">
-                    <span class="cinema-meta-label">ASPECT</span>
-                    <span class="cinema-meta-value">—</span>
-                  </div>
-                  <div class="cinema-meta-cell">
-                    <span class="cinema-meta-label">PLOT ARMOR</span>
-                    <span class="cinema-meta-value">${plotArmor}</span>
-                  </div>
+                <div class="row wrap" style="gap:0.4rem;">
+                  <span class="badge">${escapeHtml(a.category || 'Archetype')}</span>
+                  ${linkedCount ? `<span class="badge">${linkedCount} Trope${linkedCount === 1 ? '' : 's'}</span>` : ''}
+                  ${(a.aspects || []).map((asp) => `<span class="badge">${escapeHtml(asp)}</span>`).join('')}
                 </div>
 
                 ${renderCardDivider()}
-
-                <div class="row wrap" style="gap:0.4rem;">
-                  <span class="badge ${statusMeta.cls}">${statusMeta.label}</span>
-                  <span class="badge">${escapeHtml(a.category || 'Archetype')}</span>
-                  ${linkedCount ? `<span class="badge">${linkedCount} Trope${linkedCount === 1 ? '' : 's'}</span>` : ''}
-                </div>
 
                 <div class="cinema-body">
                   ${renderParagraphs(a.description, 1)}
@@ -650,10 +567,6 @@ export function render(container, ctx, params) {
   });
   catSelect.addEventListener('change', () => {
     filterState.category = catSelect.value;
-    renderCards();
-  });
-  statusSelect.addEventListener('change', () => {
-    filterState.status = statusSelect.value;
     renderCards();
   });
 

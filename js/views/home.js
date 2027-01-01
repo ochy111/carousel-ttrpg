@@ -37,12 +37,11 @@ export function render(container, ctx) {
   const rules = ctx.store.list('rules');
   const characters = ctx.store.list('characters');
 
-  const confirmedArchetypes = archetypes.filter((a) => a.status === 'confirmed');
-  const otherArchetypesCount = archetypes.length - confirmedArchetypes.length;
-  const featuredTropes = tropes.filter((t) => t.source === 'Tabletop Card').slice(0, 4);
-  const confirmedTropes = featuredTropes.length ? featuredTropes : tropes.slice(0, 4);
+  const featuredArchetypes = archetypes.slice(0, 2);
+  const featuredTropes = tropes.slice(0, 4);
   const totalTicketTypes = Object.keys(TICKET_TYPES).length;
   const tropeArchetypeCount = new Set(tropes.map((t) => t.archetype || 'General')).size;
+  const archCategories = new Set(archetypes.map((a) => a.category || 'Archetype')).size;
   const ruleCategories = new Set(rules.map((r) => r.category || 'General'));
 
   const tropeById = new Map(tropes.map((t) => [t.id, t]));
@@ -75,13 +74,13 @@ export function render(container, ctx) {
           <button type="button" class="panel stack-sm" data-nav="/archetypes" style="text-align:left;cursor:pointer;">
             <div class="row-between">
               <span class="field-label">Archetypes</span>
-              <span class="badge badge-confirmed">${confirmedArchetypes.length} Confirmed</span>
+              <span class="badge">${archCategories} Tiers</span>
             </div>
             <div class="serif" style="font-size:2.1rem;font-weight:700;line-height:1.05;color:var(--ink-strong);">
               ${archetypes.length}
             </div>
             <div class="muted" style="font-size:0.8rem;">
-              ${confirmedArchetypes.length} tabletop card${confirmedArchetypes.length === 1 ? '' : 's'} · ${otherArchetypesCount} novel ref / draft
+              Starting classes, stats &amp; aspects
             </div>
           </button>
 
@@ -236,13 +235,13 @@ export function render(container, ctx) {
         }
       </section>
 
-      <!-- Featured Tabletop Cards -->
-      <section class="stack" aria-label="Featured Tabletop Cards">
+      <!-- Spotlight Cards -->
+      <section class="stack" aria-label="Compendium Spotlight">
         <div class="row-between wrap">
           <div>
-            <h2 class="serif" style="font-size:1.65rem;color:var(--ink-strong);">Featured Tabletop Cards</h2>
+            <h2 class="serif" style="font-size:1.65rem;color:var(--ink-strong);">Compendium Spotlight</h2>
             <p class="muted" style="font-size:0.86rem;">
-              Confirmed prototype Archetype and Trope cards from the physical Carousel deck.
+              Quick look at sample Archetypes and Trope tickets from your deck.
             </p>
           </div>
           <div class="row wrap">
@@ -252,42 +251,23 @@ export function render(container, ctx) {
         </div>
 
         ${
-          confirmedArchetypes.length || confirmedTropes.length
+          featuredArchetypes.length || featuredTropes.length
             ? `
             <div class="grid-2">
-              ${confirmedArchetypes
+              ${featuredArchetypes
                 .map((a) => {
                   const plotArmor = computePlotArmor(a.stats);
                   return `
                     <article class="cinema-card clickable" data-nav="/archetypes/${encodeURIComponent(a.id)}">
                       <div class="cinema-card-header">
-                        ${renderTicketOrnament()}
                         <h3 class="cinema-card-title">${escapeHtml(a.name)}</h3>
-                        ${renderTicketOrnament()}
+                        <span class="plot-armor-badge mono">PA ${plotArmor}</span>
                       </div>
-                      <div class="cinema-meta-grid">
-                        <div class="cinema-meta-cell">
-                          <span class="cinema-meta-label">TYPE</span>
-                          <span class="cinema-meta-value">—</span>
-                        </div>
-                        <div class="cinema-meta-cell">
-                          <span class="cinema-meta-label">ARCHETYPE</span>
-                          <span class="cinema-meta-value">${escapeHtml(a.shortName || a.name)}</span>
-                        </div>
-                        <div class="cinema-meta-cell">
-                          <span class="cinema-meta-label">ASPECT</span>
-                          <span class="cinema-meta-value">—</span>
-                        </div>
-                        <div class="cinema-meta-cell">
-                          <span class="cinema-meta-label">PLOT ARMOR</span>
-                          <span class="cinema-meta-value">${plotArmor}</span>
-                        </div>
+                      <div class="row wrap" style="gap:0.4rem;">
+                        <span class="badge">${escapeHtml(a.category || 'Archetype')}</span>
+                        ${(a.aspects || []).map((asp) => `<span class="badge">${escapeHtml(asp)}</span>`).join('')}
                       </div>
                       ${renderCardDivider()}
-                      <div class="row wrap" style="gap:0.4rem;">
-                        <span class="badge badge-confirmed">Confirmed Card</span>
-                        <span class="badge">${escapeHtml(a.category || 'Archetype')}</span>
-                      </div>
                       <div class="cinema-body">
                         ${renderParagraphs(a.description, 1)}
                       </div>
@@ -302,38 +282,33 @@ export function render(container, ctx) {
                 })
                 .join('')}
 
-              ${confirmedTropes
+              ${featuredTropes
                 .map(
                   (t) => `
                     <article class="cinema-card clickable ${getTicketClass(t.type)}" data-nav="/tropes/${encodeURIComponent(t.id)}">
                       <div class="cinema-card-header">
-                        ${renderTicketOrnament()}
                         <h3 class="cinema-card-title">${escapeHtml(t.name)}</h3>
-                        ${renderTicketOrnament()}
+                        <span class="ticket-badge ${getTicketClass(t.type)}">${escapeHtml(t.type)}</span>
                       </div>
                       <div class="cinema-meta-grid">
-                        <div class="cinema-meta-cell">
-                          <span class="cinema-meta-label">TYPE</span>
-                          <span class="cinema-meta-value">${escapeHtml(t.type || '—')}</span>
-                        </div>
                         <div class="cinema-meta-cell">
                           <span class="cinema-meta-label">ARCHETYPE</span>
                           <span class="cinema-meta-value">${escapeHtml(t.archetype || 'General')}</span>
                         </div>
                         <div class="cinema-meta-cell">
                           <span class="cinema-meta-label">ASPECT</span>
-                          <span class="cinema-meta-value">${escapeHtml(t.aspect || '---')}</span>
+                          <span class="cinema-meta-value">${escapeHtml(t.aspect || '—')}</span>
                         </div>
                         <div class="cinema-meta-cell">
                           <span class="cinema-meta-label">STAT USED</span>
                           <span class="cinema-meta-value">${escapeHtml(t.statUsed || '—')}</span>
                         </div>
+                        <div class="cinema-meta-cell">
+                          <span class="cinema-meta-label">COST</span>
+                          <span class="cinema-meta-value">${escapeHtml(t.cost || 'Passive')}</span>
+                        </div>
                       </div>
                       ${renderCardDivider()}
-                      <div class="row wrap" style="gap:0.4rem;">
-                        <span class="ticket-badge ${getTicketClass(t.type)}">${escapeHtml(t.type)}</span>
-                        ${t.cost ? `<span class="badge">Cost: ${escapeHtml(t.cost)}</span>` : ''}
-                      </div>
                       <div class="cinema-body">
                         ${renderParagraphs(t.description, 2)}
                       </div>
@@ -346,8 +321,8 @@ export function render(container, ctx) {
           `
             : `
             <div class="empty-state">
-              <h3>No Confirmed Cards Featured Yet</h3>
-              <p>Mark Archetypes or Tropes as Confirmed to feature them on the Marquee.</p>
+              <h3>No Cards Yet</h3>
+              <p>Add Archetypes or Tropes to populate the Compendium Spotlight.</p>
             </div>
           `
         }

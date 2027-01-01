@@ -154,21 +154,12 @@
   border-radius: var(--radius-xs);
 }
 
-/* Subtle Film-Sprocket Perforation Bar */
+/* Clean subtle header divider */
 .sprocket-rule {
-  height: 8px;
+  height: 1px;
   width: 100%;
-  background-color: var(--bg-elevated);
-  border-bottom: 1px solid var(--border);
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 12px,
-    var(--sprocket-hole) 12px 19px,
-    transparent 19px 31px
-  );
-  background-size: 100% 3px;
-  background-repeat: no-repeat;
-  background-position: center;
+  background: var(--border);
+  opacity: 0.8;
 }
 
 /* --------------------------------------------------------------------------
@@ -459,8 +450,7 @@
   content: '';
   width: 6px;
   height: 6px;
-  border-radius: 1px;
-  transform: rotate(45deg);
+  border-radius: 50%;
   background: var(--ticket-fg, var(--brass));
   flex-shrink: 0;
 }
@@ -491,46 +481,20 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.7rem;
   background: var(--surface);
-  border: 1px solid var(--border-frame);
-  border-radius: var(--radius-xs);
-  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
   box-shadow: var(--shadow-sm);
   transition: border-color var(--dur) var(--ease), transform var(--dur) var(--ease),
     box-shadow var(--dur) var(--ease);
 }
 
-/* Double hairline inner Art Deco frame */
-.cinema-card::before {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px solid var(--border-frame-inner);
-  pointer-events: none;
-}
-
-/* Subtle geometric Art Deco corner accents */
-.cinema-card::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--brass), var(--brass)) top left / 10px 1.5px no-repeat,
-    linear-gradient(var(--brass), var(--brass)) top left / 1.5px 10px no-repeat,
-    linear-gradient(var(--brass), var(--brass)) top right / 10px 1.5px no-repeat,
-    linear-gradient(var(--brass), var(--brass)) top right / 1.5px 10px no-repeat,
-    linear-gradient(var(--brass), var(--brass)) bottom left / 10px 1.5px no-repeat,
-    linear-gradient(var(--brass), var(--brass)) bottom left / 1.5px 10px no-repeat,
-    linear-gradient(var(--brass), var(--brass)) bottom right / 10px 1.5px no-repeat,
-    linear-gradient(var(--brass), var(--brass)) bottom right / 1.5px 10px no-repeat;
-  opacity: 0.75;
-}
-
-/* Subtle top/left ticket accent bar when paired with .ticket-* */
+/* Ticket-color left stub accent when paired with .ticket-* */
 .cinema-card[class*="ticket-"] {
-  border-top: 3px solid var(--ticket-fg, var(--brass));
+  border-left: 4px solid var(--ticket-fg, var(--accent));
 }
 
 .cinema-card.clickable,
@@ -540,67 +504,59 @@
 
 .cinema-card.clickable:hover,
 .cinema-card[data-clickable="true"]:hover {
-  border-color: var(--brass);
+  border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
 
 .cinema-card-header {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 0.65rem;
-  text-align: center;
-  padding: 0.15rem 0.25rem 0.45rem;
-  border-bottom: 1px solid var(--border);
+  text-align: left;
+  padding: 0;
 }
 
 .cinema-card-header h3,
 .cinema-card-header h4,
 .cinema-card-title {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.38rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
   color: var(--ink-strong);
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .ticket-ornament {
-  color: var(--brass);
-  font-size: 0.78rem;
-  line-height: 1;
-  opacity: 0.9;
-  flex-shrink: 0;
+  display: none;
 }
 
-/* 4-Column Metadata Strip (TYPE | ARCHETYPE | ASPECT | STAT USED) */
+/* Clean Modern Ticket Metadata Strip */
 .cinema-meta-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid var(--border);
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
 
 .cinema-meta-cell {
   display: flex;
   flex-direction: column;
-  gap: 0.16rem;
-  padding: 0.42rem 0.5rem;
-  border-right: 1px solid var(--border);
+  gap: 0.14rem;
+  padding: 0;
   min-width: 0;
-}
-
-.cinema-meta-cell:last-child {
-  border-right: none;
 }
 
 .cinema-meta-label,
 .cinema-meta-cell > small,
 .cinema-meta-cell > span:first-child {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.09em;
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--faint);
   line-height: 1.2;
@@ -609,7 +565,7 @@
 .cinema-meta-value,
 .cinema-meta-cell > strong,
 .cinema-meta-cell > span:last-child {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-strong);
   white-space: nowrap;
@@ -617,42 +573,17 @@
   text-overflow: ellipsis;
 }
 
-/* Dotted-Square Cinema Divider (• • ■ • •) */
+/* Clean Ticket Stub Perforation Line */
 .cinema-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.15rem 0;
-}
-
-.cinema-divider::before,
-.cinema-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
-}
-
-.cinema-divider span {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--brass);
-  opacity: 0.75;
-}
-
-.cinema-divider span.sq {
-  width: 6px;
-  height: 6px;
-  border-radius: 0;
-  background: var(--accent);
-  opacity: 0.95;
+  width: 100%;
+  height: 0;
+  border-top: 1px dashed var(--border);
+  margin: 0.1rem 0;
 }
 
 .cinema-body {
-  font-size: 0.89rem;
-  line-height: 1.56;
+  font-size: 0.9rem;
+  line-height: 1.58;
   color: var(--ink);
   flex: 1;
 }
@@ -662,12 +593,12 @@
 }
 
 .cinema-flavor {
-  margin-top: 0.2rem;
-  padding-top: 0.65rem;
+  margin-top: 0.15rem;
+  padding-top: 0.55rem;
   border-top: 1px dashed var(--border);
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.4;
   color: var(--muted);
 }

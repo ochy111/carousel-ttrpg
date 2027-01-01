@@ -85,7 +85,6 @@ export function render(container, ctx, params) {
   }
 
   let step = 1;
-  let archFilter = 'all'; // 'all' | 'confirmed'
   let showAllTropes = false;
   let tropeSearch = '';
 
@@ -138,28 +137,19 @@ export function render(container, ctx, params) {
     }
 
     if (step === 2) {
-      const visibleArchs = archetypes.filter((a) => archFilter === 'all' || a.status === 'confirmed');
       const totalPA = computePlotArmor(draft.stats);
       return `
         <div class="stack">
           <div class="panel stack">
-            <div class="row-between wrap" style="gap:0.6rem;">
-              <div>
-                <h2 class="serif" style="margin:0;">Step 2 — Choose Archetype</h2>
-                <p class="muted" style="margin:0.2rem 0 0;font-size:0.88rem;">Selecting an Archetype loads its starting stats and High Concept (you can customize stats below).</p>
-              </div>
-              <div class="tabs">
-                <button type="button" class="tab-btn${archFilter === 'all' ? ' active' : ''}" data-arch-filter="all">All (${archetypes.length})</button>
-                <button type="button" class="tab-btn${archFilter === 'confirmed' ? ' active' : ''}" data-arch-filter="confirmed">Confirmed Cards</button>
-              </div>
+            <div>
+              <h2 class="serif" style="margin:0;">Step 2 — Choose Archetype</h2>
+              <p class="muted" style="margin:0.2rem 0 0;font-size:0.88rem;">Selecting an Archetype loads its starting stats and High Concept (you can customize stats below).</p>
             </div>
 
             <div class="grid-3">
-              ${visibleArchs
+              ${archetypes
                 .map((a) => {
                   const selected = draft.archetypeId === a.id;
-                  const badgeCls =
-                    a.status === 'confirmed' ? 'badge-confirmed' : a.status === 'reference' ? 'badge-reference' : 'badge-draft';
                   return `
                     <button type="button" class="archetype-pick-card${selected ? ' selected' : ''}" data-pick-arch="${escapeHtml(a.id)}" style="text-align:left;">
                       <div class="row-between" style="width:100%;">
@@ -167,7 +157,6 @@ export function render(container, ctx, params) {
                         <span class="plot-armor-badge mono">PA ${computePlotArmor(a.stats)}</span>
                       </div>
                       <div class="row wrap" style="gap:0.35rem;margin:0.35rem 0;">
-                        <span class="badge ${badgeCls}">${escapeHtml(a.status)}</span>
                         <span class="badge ticket-neutral">${escapeHtml(a.category || 'Archetype')}</span>
                       </div>
                       <p class="muted" style="margin:0.25rem 0 0.5rem;font-size:0.8rem;line-height:1.4;">${escapeHtml(a.tagline || a.description || '').slice(0, 95)}${(a.tagline || a.description || '').length > 95 ? '…' : ''}</p>
@@ -462,12 +451,6 @@ export function render(container, ctx, params) {
     });
 
     // Step 2 bindings
-    container.querySelectorAll('[data-arch-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        archFilter = btn.dataset.archFilter;
-        draw();
-      });
-    });
     container.querySelectorAll('[data-pick-arch]').forEach((btn) => {
       btn.addEventListener('click', () => {
         applyArchetype(btn.dataset.pickArch);

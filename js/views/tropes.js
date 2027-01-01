@@ -229,14 +229,9 @@ function openTropeFormModal(ctx, existing = null) {
           </select>
         </div>
 
-        <div class="field">
+        <div class="field span-2">
           <label class="field-label" for="trope-cost">Cost (optional)</label>
           <input id="trope-cost" class="input" type="text" placeholder="e.g., 1 Narrative Momentum (blank = Passive)" value="${escapeHtml(existing?.cost || '')}" />
-        </div>
-
-        <div class="field">
-          <label class="field-label" for="trope-source">Source</label>
-          <input id="trope-source" class="input" type="text" placeholder="e.g., Tabletop Card, Homebrew" value="${escapeHtml(existing?.source || 'Homebrew')}" />
         </div>
 
         <div class="field span-2">
@@ -316,6 +311,7 @@ function openTropeFormModal(ctx, existing = null) {
 
         const cleanExisting = existing ? { ...existing } : {};
         delete cleanExisting.status;
+        delete cleanExisting.source;
 
         const saved = ctx.store.upsert('tropes', {
           ...cleanExisting,
@@ -326,7 +322,6 @@ function openTropeFormModal(ctx, existing = null) {
           aspect: modalEl.querySelector('#trope-aspect').value.trim(),
           statUsed: modalEl.querySelector('#trope-stat').value,
           cost: modalEl.querySelector('#trope-cost').value.trim(),
-          source: modalEl.querySelector('#trope-source').value.trim(),
           tags,
           mechanicTag: modalEl.querySelector('#trope-mechanic').value,
           description,
@@ -362,37 +357,31 @@ function openTropeDetailModal(ctx, trope) {
     <div class="modal-body stack">
       <article class="cinema-card ${ticketCls}">
         <div class="cinema-card-header">
-          ${renderTicketOrnament()}
           <h3 class="cinema-card-title">${escapeHtml(trope.name)}</h3>
-          ${renderTicketOrnament()}
+          <span class="ticket-badge ${ticketCls}">${escapeHtml(trope.type)}</span>
         </div>
 
         <div class="cinema-meta-grid">
-          <div class="cinema-meta-cell">
-            <span class="cinema-meta-label">TYPE</span>
-            <span class="cinema-meta-value">${escapeHtml(trope.type || '—')}</span>
-          </div>
           <div class="cinema-meta-cell">
             <span class="cinema-meta-label">ARCHETYPE</span>
             <span class="cinema-meta-value">${escapeHtml(archLabel)}</span>
           </div>
           <div class="cinema-meta-cell">
             <span class="cinema-meta-label">ASPECT</span>
-            <span class="cinema-meta-value">${escapeHtml(trope.aspect || '---')}</span>
+            <span class="cinema-meta-value">${escapeHtml(trope.aspect || '—')}</span>
           </div>
           <div class="cinema-meta-cell">
             <span class="cinema-meta-label">STAT USED</span>
             <span class="cinema-meta-value">${escapeHtml(trope.statUsed || '—')}</span>
           </div>
+          <div class="cinema-meta-cell">
+            <span class="cinema-meta-label">COST</span>
+            <span class="cinema-meta-value">${escapeHtml(trope.cost || 'Passive')}</span>
+          </div>
         </div>
 
         ${renderCardDivider()}
 
-        <div class="row wrap" style="gap:0.4rem;">
-          <span class="ticket-badge ${ticketCls}">${escapeHtml(trope.type)}</span>
-          ${trope.cost ? `<span class="badge ticket-neutral">Cost: ${escapeHtml(trope.cost)}</span>` : `<span class="badge">Passive / No Cost</span>`}
-          ${trope.source ? `<span class="badge">${escapeHtml(trope.source)}</span>` : ''}
-        </div>
         ${
           Array.isArray(trope.tags) && trope.tags.length
             ? `<div class="row wrap" style="gap:0.3rem;">
@@ -465,11 +454,11 @@ function openTropeDetailModal(ctx, trope) {
         }
         const clone = structuredClone(trope);
         delete clone.status;
+        delete clone.source;
         const copy = ctx.store.upsert('tropes', {
           ...clone,
           id: newId,
           name: copyName,
-          source: 'Homebrew',
         });
         ctx.toast(`Duplicated as “${copy.name}”.`, 'success');
         openTropeFormModal(ctx, copy);
@@ -807,37 +796,30 @@ export function render(container, ctx, params) {
               return `
                 <article class="cinema-card ${ticketCls}">
                   <div class="cinema-card-header">
-                    ${renderTicketOrnament()}
                     <h3 class="cinema-card-title">${escapeHtml(t.name)}</h3>
-                    ${renderTicketOrnament()}
+                    <span class="ticket-badge ${ticketCls}">${escapeHtml(t.type)}</span>
                   </div>
 
                   <div class="cinema-meta-grid">
-                    <div class="cinema-meta-cell">
-                      <span class="cinema-meta-label">TYPE</span>
-                      <span class="cinema-meta-value">${escapeHtml(t.type || '—')}</span>
-                    </div>
                     <div class="cinema-meta-cell">
                       <span class="cinema-meta-label">ARCHETYPE</span>
                       <span class="cinema-meta-value">${escapeHtml(archLabel)}</span>
                     </div>
                     <div class="cinema-meta-cell">
                       <span class="cinema-meta-label">ASPECT</span>
-                      <span class="cinema-meta-value">${escapeHtml(t.aspect || '---')}</span>
+                      <span class="cinema-meta-value">${escapeHtml(t.aspect || '—')}</span>
                     </div>
                     <div class="cinema-meta-cell">
                       <span class="cinema-meta-label">STAT USED</span>
                       <span class="cinema-meta-value">${escapeHtml(t.statUsed || '—')}</span>
                     </div>
+                    <div class="cinema-meta-cell">
+                      <span class="cinema-meta-label">COST</span>
+                      <span class="cinema-meta-value">${escapeHtml(t.cost || 'Passive')}</span>
+                    </div>
                   </div>
 
                   ${renderCardDivider()}
-
-                  <div class="row wrap" style="gap:0.35rem;">
-                    <span class="ticket-badge ${ticketCls}">${escapeHtml(t.type)}</span>
-                    ${t.cost ? `<span class="badge ticket-neutral">Cost: ${escapeHtml(t.cost)}</span>` : ''}
-                    ${extraTags.map((tg) => `<button type="button" class="badge ticket-neutral" data-tag-click="${escapeHtml(tg)}" style="cursor:pointer;font-size:0.68rem;">#${escapeHtml(tg)}</button>`).join('')}
-                  </div>
 
                   <div class="cinema-body">
                     ${renderParagraphs(t.description)}
@@ -846,6 +828,14 @@ export function render(container, ctx, params) {
                   ${renderDifficultyLevels(t.difficultyLevels)}
 
                   ${t.flavor ? `<div class="cinema-flavor">“${escapeHtml(t.flavor)}”</div>` : ''}
+
+                  ${
+                    extraTags.length
+                      ? `<div class="row wrap" style="gap:0.35rem;">
+                           ${extraTags.map((tg) => `<button type="button" class="badge ticket-neutral" data-tag-click="${escapeHtml(tg)}" style="cursor:pointer;font-size:0.68rem;">#${escapeHtml(tg)}</button>`).join('')}
+                         </div>`
+                      : ''
+                  }
 
                   <div class="row-between wrap" style="padding-top:0.65rem;border-top:1px solid var(--border);gap:0.45rem;">
                     <div class="row wrap" style="gap:0.4rem;">

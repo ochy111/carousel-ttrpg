@@ -250,14 +250,14 @@ export function renderMarkdown(md) {
 }
 
 /**
- * Renders the vintage silent-film / cinema ticket header ornament seen on the prototype cards.
+ * Clean minimal helpers (no heavy vintage ornaments).
  */
 export function renderTicketOrnament() {
-  return `<span class="ticket-ornament" aria-hidden="true">❖</span>`;
+  return '';
 }
 
 export function renderCardDivider() {
-  return `<div class="cinema-divider" aria-hidden="true"><span></span><span></span><span class="sq"></span><span></span><span></span></div>`;
+  return `<div class="cinema-divider" aria-hidden="true"></div>`;
 }
 
 export function downloadJson(filename, data) {
