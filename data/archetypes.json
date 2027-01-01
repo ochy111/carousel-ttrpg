@@ -19,7 +19,7 @@
     "aspects": [
       "Researcher",
       "Strategist",
-      "Skeptic"
+      "Sleuth"
     ],
     "notes": "Confirmed verbatim from physical prototype tabletop card."
   },
@@ -42,8 +42,7 @@
     "plotArmor": 11,
     "aspects": [
       "Craven",
-      "Cassandra",
-      "Alarmist"
+      "Defiant"
     ],
     "notes": "Confirmed verbatim from physical prototype tabletop card."
   },
@@ -65,9 +64,9 @@
     },
     "plotArmor": 11,
     "aspects": [
-      "Filmmaker",
-      "Genre Savvy",
-      "Critic"
+      "Critic",
+      "Fanatic",
+      "Filmmaker"
     ],
     "notes": "Novel baseline stats from The Game at Carousel — ready for tabletop homebrew tuning and custom card text."
   },
@@ -89,9 +88,9 @@
     },
     "plotArmor": 14,
     "aspects": [
-      "Survivor",
-      "Resourceful",
-      "Resolute"
+      "Girl Next Door",
+      "Scream Queen",
+      "Team Leader"
     ],
     "notes": "Novel baseline stats (Plot Armor 14) from The Game at Carousel — ready for tabletop homebrew tuning (GMs may normalize to 11 for starting parity or keep 14 as a marquee lead)."
   },
@@ -113,9 +112,10 @@
     },
     "plotArmor": 12,
     "aspects": [
-      "Competitor",
-      "Protector",
-      "Sprinter"
+      "Sport",
+      "Stud",
+      "Health Nut",
+      "Fitness Expert"
     ],
     "notes": "Novel baseline stats (Plot Armor 12) from The Game at Carousel — ready for tabletop homebrew tuning."
   },
@@ -137,9 +137,9 @@
     },
     "plotArmor": 11,
     "aspects": [
-      "Comic Relief",
-      "Heckler",
-      "Trickster"
+      "Cynic",
+      "Jokester",
+      "Stooge"
     ],
     "notes": "Novel baseline stats from The Game at Carousel — ready for tabletop homebrew tuning."
   },
@@ -161,9 +161,10 @@
     },
     "plotArmor": 10,
     "aspects": [
-      "Overlooked",
-      "Observer",
-      "Confidant"
+      "Extra",
+      "Recast",
+      "Stand-In",
+      "Underdog"
     ],
     "notes": "Novel baseline stats (Plot Armor 10) from The Game at Carousel — ready for tabletop homebrew tuning."
   },
@@ -185,9 +186,9 @@
     },
     "plotArmor": 11,
     "aspects": [
-      "Charmer",
-      "Heartbreaker",
-      "Spotlight"
+      "Beauty",
+      "Celebrity",
+      "Socialite"
     ],
     "notes": "Draft template: exact starting stat array (1/4/2/2/2 = 11) and Aspects are provisional placeholders for the GM to customize."
   },
@@ -209,9 +210,8 @@
     },
     "plotArmor": 11,
     "aspects": [
-      "Enforcer",
-      "Brawler",
-      "Heavy"
+      "Gentle Giant",
+      "Bully"
     ],
     "notes": "Draft template: exact starting stat array (5/1/1/0/4 = 11) and Aspects are provisional placeholders for the GM to customize."
   },
@@ -233,9 +233,9 @@
     },
     "plotArmor": 11,
     "aspects": [
-      "Loner",
-      "Rebel",
-      "Drifter"
+      "Criminal",
+      "Newcomer",
+      "Stranger"
     ],
     "notes": "Draft template: exact starting stat array (2/1/3/3/2 = 11) and Aspects are provisional placeholders for the GM to customize."
   },
@@ -257,9 +257,9 @@
     },
     "plotArmor": 11,
     "aspects": [
-      "Healer",
-      "Surgeon",
-      "Diagnostician"
+      "Medic",
+      "Psychiatrist",
+      "Coroner"
     ],
     "notes": "Draft template: exact starting stat array (1/2/2/4/2 = 11) and Aspects are provisional placeholders for the GM to customize."
   },
@@ -281,9 +281,9 @@
     },
     "plotArmor": 11,
     "aspects": [
-      "Medium",
       "Seer",
-      "Sensitive"
+      "Occultist",
+      "Exorcist"
     ],
     "notes": "Draft template: exact starting stat array (0/2/1/5/3 = 11) and Aspects are provisional placeholders for the GM to customize."
   },
@@ -305,9 +305,9 @@
     },
     "plotArmor": 11,
     "aspects": [
-      "Tactician",
-      "Marksman",
-      "Veteran"
+      "Agent",
+      "Commando",
+      "GI"
     ],
     "notes": "Draft template: exact starting stat array (4/1/2/1/3 = 11) and Aspects are provisional placeholders for the GM to customize."
   }
