@@ -493,7 +493,7 @@ export function render(container, ctx, params) {
             const plotArmor = computePlotArmor(a.stats);
             const linkedCount = getLinkedTropes(ctx.store, a).length;
             return `
-              <article class="cinema-card" data-arch-card="${escapeHtml(a.id)}">
+              <article class="cinema-card clickable" data-arch-card="${escapeHtml(a.id)}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(a.name)}">
                 <div class="cinema-card-header">
                   <h3 class="cinema-card-title">${escapeHtml(a.name)}</h3>
                   <span class="plot-armor-badge mono">PA ${plotArmor}</span>
@@ -517,18 +517,13 @@ export function render(container, ctx, params) {
 
                 ${a.tagline ? `<div class="cinema-flavor">“${escapeHtml(a.tagline)}”</div>` : ''}
 
-                <div class="row-between wrap" style="padding-top:0.65rem;border-top:1px solid var(--border);gap:0.5rem;">
-                  <button type="button" class="btn btn-sm btn-secondary" data-arch-inspect="${escapeHtml(a.id)}">
-                    Inspect &amp; Tropes
+                <div class="row wrap" style="justify-content:flex-end;padding-top:0.65rem;border-top:1px solid var(--border);gap:0.45rem;">
+                  <button type="button" class="btn btn-sm" data-arch-edit="${escapeHtml(a.id)}">
+                    Edit
                   </button>
-                  <div class="row wrap" style="gap:0.4rem;">
-                    <button type="button" class="btn btn-sm btn-primary" data-arch-build="${escapeHtml(a.id)}">
-                      Create Character
-                    </button>
-                    <button type="button" class="btn btn-sm" data-arch-edit="${escapeHtml(a.id)}">
-                      Edit
-                    </button>
-                  </div>
+                  <button type="button" class="btn btn-sm btn-primary" data-arch-build="${escapeHtml(a.id)}">
+                    Create Character
+                  </button>
                 </div>
               </article>
             `;
@@ -537,22 +532,35 @@ export function render(container, ctx, params) {
       </div>
     `;
 
-    gridHost.querySelectorAll('[data-arch-inspect]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const arch = ctx.store.get('archetypes', btn.getAttribute('data-arch-inspect'));
+    gridHost.querySelectorAll('[data-arch-card]').forEach((card) => {
+      const openCard = () => {
+        const arch = ctx.store.get('archetypes', card.getAttribute('data-arch-card'));
         if (arch) openArchetypeDetailModal(ctx, arch);
+      };
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('button, a')) return;
+        openCard();
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.target !== card) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard();
+        }
       });
     });
 
     gridHost.querySelectorAll('[data-arch-build]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const id = btn.getAttribute('data-arch-build');
         ctx.navigate(`/builder?archetype=${encodeURIComponent(id)}`);
       });
     });
 
     gridHost.querySelectorAll('[data-arch-edit]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const arch = ctx.store.get('archetypes', btn.getAttribute('data-arch-edit'));
         if (arch) openArchetypeFormModal(ctx, arch);
       });

@@ -794,7 +794,7 @@ export function render(container, ctx, params) {
                 )
                 .slice(0, 4);
               return `
-                <article class="cinema-card ${ticketCls}">
+                <article class="cinema-card clickable ${ticketCls}" data-trope-card="${escapeHtml(t.id)}" tabindex="0" role="button" aria-label="Inspect ${escapeHtml(t.name)}">
                   <div class="cinema-card-header">
                     <h3 class="cinema-card-title">${escapeHtml(t.name)}</h3>
                     <span class="ticket-badge ${ticketCls}">${escapeHtml(t.type)}</span>
@@ -839,9 +839,6 @@ export function render(container, ctx, params) {
 
                   <div class="row-between wrap" style="padding-top:0.65rem;border-top:1px solid var(--border);gap:0.45rem;">
                     <div class="row wrap" style="gap:0.4rem;">
-                      <button type="button" class="btn btn-sm btn-secondary" data-trope-inspect="${escapeHtml(t.id)}">
-                        Inspect
-                      </button>
                       <button type="button" class="btn btn-sm" data-trope-print="${escapeHtml(t.id)}">
                         Print Card
                       </button>
@@ -883,7 +880,8 @@ export function render(container, ctx, params) {
         renderContent();
       });
       host.querySelectorAll('[data-tag-click]').forEach((tagBtn) => {
-        tagBtn.addEventListener('click', () => {
+        tagBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
           const tg = tagBtn.getAttribute('data-tag-click');
           state.search = tg;
           state.visibleCount = state.pageSize;
@@ -891,14 +889,25 @@ export function render(container, ctx, params) {
           renderContent();
         });
       });
-    }
 
-    host.querySelectorAll('[data-trope-inspect]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const trope = ctx.store.get('tropes', btn.getAttribute('data-trope-inspect'));
-        if (trope) openTropeDetailModal(ctx, trope);
+      host.querySelectorAll('[data-trope-card]').forEach((card) => {
+        const openCard = () => {
+          const trope = ctx.store.get('tropes', card.getAttribute('data-trope-card'));
+          if (trope) openTropeDetailModal(ctx, trope);
+        };
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button, a')) return;
+          openCard();
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.target !== card) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCard();
+          }
+        });
       });
-    });
+    }
 
     host.querySelectorAll('[data-trope-print]').forEach((btn) => {
       btn.addEventListener('click', (e) => {

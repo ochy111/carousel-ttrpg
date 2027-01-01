@@ -299,7 +299,7 @@ function renderRoster(container, ctx) {
                     .map((tid) => allTropes.find((t) => t.id === tid))
                     .filter(Boolean);
                   return `
-                    <article class="panel stack" style="justify-content:space-between;">
+                    <article class="panel stack clickable" data-char-card="${escapeHtml(c.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(c.name)}'s sheet" style="justify-content:space-between;">
                       <div class="stack" style="gap:0.75rem;">
                         <div class="row-between" style="align-items:flex-start;">
                           <div>
@@ -375,6 +375,24 @@ function renderRoster(container, ctx) {
       }
     </div>
   `;
+
+  // Click anywhere on a cast card to open character sheet
+  container.querySelectorAll('[data-char-card]').forEach((card) => {
+    const openSheet = () => {
+      ctx.navigate(`/characters/${encodeURIComponent(card.dataset.charCard)}`);
+    };
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('button, a')) return;
+      openSheet();
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.target !== card) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSheet();
+      }
+    });
+  });
 
   // Wire import single character JSON
   container.querySelector('#roster-import-file')?.addEventListener('change', async (e) => {
