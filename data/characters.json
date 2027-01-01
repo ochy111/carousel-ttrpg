@@ -1,0 +1,109 @@
+[
+  {
+    "id": "elisabeth-love",
+    "name": "Elisabeth Love",
+    "pronouns": "She/Her",
+    "archetypeId": "hysteric",
+    "highConcept": "Hysteric",
+    "description": "Exec Secretary going on sabbatical due to a mental breakdown & anxiety attacks. Going to Carousel to a retreat for \"Calm mind\".",
+    "trouble": "Anxiety Attacks → Hyperventilate — \"No, I don't struggle with anxiety, it comes to me easily.\"",
+    "otherAspects": [
+      "\"Are you seriously going to cry?\" — will get it done, but will cry the whole time.",
+      "I'm not spiralling, I'm just exploring every possible worst-case scenario."
+    ],
+    "refresh": 1,
+    "currentFate": 1,
+    "narrativeMomentum": 1,
+    "stats": {
+      "mettle": 1,
+      "moxie": 3,
+      "hustle": 3,
+      "savvy": 3,
+      "grit": 1
+    },
+    "statModifiers": {
+      "mettle": 0,
+      "moxie": 0,
+      "hustle": 0,
+      "savvy": 0,
+      "grit": 0
+    },
+    "physicalStress": [
+      { "value": 1, "checked": false, "locked": false },
+      { "value": 2, "checked": false, "locked": false },
+      { "value": 3, "checked": false, "locked": false },
+      { "value": 4, "checked": false, "locked": false }
+    ],
+    "mentalStress": [
+      { "value": 1, "checked": false, "locked": false },
+      { "value": 2, "checked": false, "locked": false },
+      { "value": 3, "checked": false, "locked": false },
+      { "value": 4, "checked": false, "locked": false }
+    ],
+    "consequences": [
+      { "severity": "Mild", "shift": 2, "text": "", "locked": false },
+      { "severity": "Moderate", "shift": 4, "text": "", "locked": false },
+      { "severity": "Severe", "shift": 6, "text": "", "locked": false },
+      { "severity": "Mild", "shift": 2, "text": "", "locked": false }
+    ],
+    "equippedTropes": [
+      "i-dont-like-it-here",
+      "will-someone-shut-them-up"
+    ],
+    "stuntsAndExtras": "",
+    "notes": "Arriving at Carousel for a 'Calm mind' retreat."
+  },
+  {
+    "id": "caleb-love",
+    "name": "Caleb Love",
+    "pronouns": "",
+    "archetypeId": "scholar",
+    "highConcept": "Scholar",
+    "description": "Academic Anthropologist, stuck in Ph.D program.",
+    "trouble": "Majoring in tangential research",
+    "otherAspects": [
+      "\"I want to believe, but I'll need some evidence first.\""
+    ],
+    "refresh": 1,
+    "currentFate": 1,
+    "narrativeMomentum": 1,
+    "stats": {
+      "mettle": 1,
+      "moxie": 2,
+      "hustle": 2,
+      "savvy": 5,
+      "grit": 1
+    },
+    "statModifiers": {
+      "mettle": 0,
+      "moxie": 0,
+      "hustle": 0,
+      "savvy": 0,
+      "grit": 0
+    },
+    "physicalStress": [
+      { "value": 1, "checked": false, "locked": false },
+      { "value": 2, "checked": false, "locked": false },
+      { "value": 3, "checked": false, "locked": true },
+      { "value": 4, "checked": false, "locked": true }
+    ],
+    "mentalStress": [
+      { "value": 1, "checked": false, "locked": false },
+      { "value": 2, "checked": false, "locked": false },
+      { "value": 3, "checked": false, "locked": true },
+      { "value": 4, "checked": false, "locked": true }
+    ],
+    "consequences": [
+      { "severity": "Mild", "shift": 2, "text": "", "locked": false },
+      { "severity": "Moderate", "shift": 4, "text": "", "locked": false },
+      { "severity": "Severe", "shift": 6, "text": "", "locked": false },
+      { "severity": "Mild", "shift": 2, "text": "", "locked": false }
+    ],
+    "equippedTropes": [
+      "right-tool-for-the-job",
+      "eureka"
+    ],
+    "stuntsAndExtras": "",
+    "notes": ""
+  }
+]

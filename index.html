@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Game at Carousel — Compendium &amp; Cast Studio</title>
+  <meta name="description" content="Compendium, Fate Core rules wiki, Archetype gallery, Trope ticket deck, and character studio for The Game at Carousel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/print.css" media="print" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('carousel_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#app-root">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#/" class="brand-link" data-route="/">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="18" rx="1" stroke="currentColor" stroke-width="1.3" />
+          <rect x="5" y="5.5" width="14" height="13" stroke="currentColor" stroke-width="0.9" opacity="0.7" />
+          <line x1="2" y1="7" x2="5" y2="7" stroke="currentColor" stroke-width="1.1" />
+          <line x1="2" y1="12" x2="5" y2="12" stroke="currentColor" stroke-width="1.1" />
+          <line x1="2" y1="17" x2="5" y2="17" stroke="currentColor" stroke-width="1.1" />
+          <line x1="19" y1="7" x2="22" y2="7" stroke="currentColor" stroke-width="1.1" />
+          <line x1="19" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.1" />
+          <line x1="19" y1="17" x2="22" y2="17" stroke="currentColor" stroke-width="1.1" />
+          <polygon points="12,8.2 15.2,12 12,15.8 8.8,12" stroke="var(--accent)" stroke-width="1.2" fill="none" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">THE GAME AT CAROUSEL</span>
+          <span class="brand-subtitle">Compendium &amp; Cast Studio</span>
+        </span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label="Primary navigation">
+        <a href="#/" class="nav-link" data-route="/">Marquee</a>
+        <a href="#/wiki" class="nav-link" data-route="/wiki">Rules &amp; Wiki</a>
+        <a href="#/archetypes" class="nav-link" data-route="/archetypes">Archetypes</a>
+        <a href="#/tropes" class="nav-link" data-route="/tropes">Tropes</a>
+        <a href="#/characters" class="nav-link" data-route="/characters">Cast &amp; Sheets</a>
+        <a href="#/builder" class="nav-link" data-route="/builder">Create Character</a>
+        <a href="#/sync" class="nav-link" data-route="/sync">
+          Save &amp; Share
+          <span id="dirty-indicator" class="dirty-dot hidden" title="Unsaved local edits"></span>
+        </a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-open-search" class="btn btn-ghost btn-sm topbar-search-btn" aria-label="Open global search" title="Search (⌘K or /)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.4" />
+            <line x1="10.6" y1="10.6" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+          </svg>
+          <span class="search-btn-label">Search</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+
+        <button type="button" id="btn-open-dice" class="btn btn-ghost btn-sm" aria-label="Toggle 4dF Dice Roller" aria-controls="dice-drawer" aria-expanded="false">
+          <span class="dice-btn-icon mono" aria-hidden="true">[+]</span>
+          <span>4dF Dice</span>
+        </button>
+
+        <button type="button" id="btn-toggle-theme" class="btn btn-ghost btn-icon" aria-label="Toggle dark and light theme" title="Switch theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.3" />
+            <path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M12.8 10.2A5.3 5.3 0 0 1 5.8 3.2 5.4 5.4 0 1 0 12.8 10.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button type="button" id="btn-mobile-nav" class="btn btn-ghost btn-icon mobile-nav-toggle" aria-label="Toggle navigation menu" aria-controls="main-nav" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <line x1="2.5" y1="4.5" x2="15.5" y2="4.5" stroke="currentColor" stroke-width="1.5" />
+            <line x1="2.5" y1="9" x2="15.5" y2="9" stroke="currentColor" stroke-width="1.5" />
+            <line x1="2.5" y1="13.5" x2="15.5" y2="13.5" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sprocket-rule" aria-hidden="true"></div>
+
+  <main id="app-root" class="app-root" tabindex="-1"></main>
+
+  <!-- Global Search Modal -->
+  <div id="search-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Search compendium">
+    <div class="modal-dialog search-dialog">
+      <div class="search-input-wrap">
+        <svg class="search-input-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.4" />
+          <line x1="10.6" y1="10.6" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+        </svg>
+        <input
+          type="search"
+          id="global-search-input"
+          class="search-input"
+          placeholder="Search archetypes, tropes, rules, or cast members..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" id="btn-close-search" class="btn btn-ghost btn-icon btn-sm" aria-label="Close search">&times;</button>
+      </div>
+      <div id="global-search-results" class="search-results" role="listbox"></div>
+      <div class="search-footer">
+        <span><kbd class="kbd">↑↓</kbd> Navigate</span>
+        <span><kbd class="kbd">Enter</kbd> Open</span>
+        <span><kbd class="kbd">Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- General Modal Root -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Dialog">
+    <div id="modal-content" class="modal-dialog"></div>
+  </div>
+
+  <!-- Fate Core 4dF & d6 Dice Drawer -->
+  <aside id="dice-drawer" class="dice-drawer hidden" aria-label="Fate Core Dice Roller">
+    <div class="dice-drawer-header">
+      <div>
+        <div class="dice-drawer-eyebrow mono">PROJECTION BOOTH</div>
+        <h2 class="dice-drawer-title serif">Fate Dice &amp; d6</h2>
+      </div>
+      <button type="button" id="btn-close-dice" class="btn btn-ghost btn-icon btn-sm" aria-label="Close dice roller">&times;</button>
+    </div>
+
+    <div class="dice-drawer-controls">
+      <div class="field">
+        <label class="field-label" for="dice-stat-select">Stat / Base Modifier</label>
+        <select id="dice-stat-select" class="select">
+          <option value="0">+0 Mediocre (Flat 4dF)</option>
+          <option value="1">+1 Average</option>
+          <option value="2">+2 Fair</option>
+          <option value="3">+3 Good</option>
+          <option value="4">+4 Great</option>
+          <option value="5">+5 Superb</option>
+          <option value="6">+6 Fantastic</option>
+          <option value="-1">-1 Poor</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="dice-bonus-input">Invoke / Trope Bonus</label>
+        <input type="number" id="dice-bonus-input" class="input mono" value="0" min="-10" max="20" step="1" />
+      </div>
+
+      <div class="row dice-action-row">
+        <button type="button" id="btn-roll-fate" class="btn btn-primary" style="flex: 1;">Roll 4dF</button>
+        <button type="button" id="btn-roll-d6" class="btn btn-secondary">Roll d6</button>
+      </div>
+    </div>
+
+    <div id="dice-latest-result" class="dice-latest">
+      <div class="dice-latest-empty muted">Roll 4dF for Fate Core checks or 1d6 for random stat checks.</div>
+    </div>
+
+    <div class="dice-history-header">
+      <span class="field-label" style="margin: 0;">Roll Tape</span>
+      <button type="button" id="btn-clear-dice" class="btn btn-ghost btn-sm">Clear</button>
+    </div>
+    <div id="dice-history" class="dice-history"></div>
+  </aside>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Print-Only Container for Fate Core Sheets & Printable Trope Cards -->
+  <section id="print-root" class="print-only" aria-hidden="true"></section>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

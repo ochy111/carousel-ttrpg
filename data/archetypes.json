@@ -1,0 +1,314 @@
+[
+  {
+    "id": "scholar",
+    "name": "The Scholar",
+    "shortName": "Scholar",
+    "category": "Major",
+    "status": "confirmed",
+    "source": "Tabletop Card",
+    "tagline": "Study up! This will be the hardest test you have ever taken.",
+    "description": "You are the Scholar. You were always the smartest, cleverest, and most knowledgeable. Let's put it all to the test. When danger lurks at your door, will you be able to outthink evil, plan for success, or solve the mystery?",
+    "stats": {
+      "mettle": 1,
+      "moxie": 2,
+      "hustle": 2,
+      "savvy": 5,
+      "grit": 1
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Researcher",
+      "Strategist",
+      "Skeptic"
+    ],
+    "notes": "Confirmed verbatim from physical prototype tabletop card."
+  },
+  {
+    "id": "hysteric",
+    "name": "The Hysteric",
+    "shortName": "Hysteric",
+    "category": "Minor",
+    "status": "confirmed",
+    "source": "Tabletop Card",
+    "tagline": "Will your raw emotional power be the key to survival, or will it lead you and your allies to the brink of madness?",
+    "description": "You are the Hysteric—a maelstrom of raw emotion and heightened sensitivity. In the face of terror, your reactions are not mere panic or willfulness but a powerful force that can sway the very fabric of the narrative. Your heightened senses alert you to unseen dangers, and your frantic energy can be harnessed in moments of dire need. You are not afraid to go against the consensus.\n\nWhere others see fear as a hindrance, you transform it into a weapon, steering the course of events with your visceral responses. Your stubbornness and strength of will are shields as strong as steel. But beware, for the line between harnessing your hysteria and succumbing to it is perilously thin...",
+    "stats": {
+      "mettle": 1,
+      "moxie": 3,
+      "hustle": 3,
+      "savvy": 3,
+      "grit": 1
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Craven",
+      "Cassandra",
+      "Alarmist"
+    ],
+    "notes": "Confirmed verbatim from physical prototype tabletop card."
+  },
+  {
+    "id": "film-buff",
+    "name": "The Film Buff",
+    "shortName": "Film Buff",
+    "category": "Minor",
+    "status": "reference",
+    "source": "Novel Reference (Rob Lastrel)",
+    "tagline": "You've seen every twist in the genre—now survive being cast in one.",
+    "description": "You are the Film Buff. You know the rules of horror better than anyone alive—the camera angles, the foreshadowing, the deadly mistakes amateurs make in the first twenty minutes. In Carousel, genre literacy is not trivia; it is a survival manual.\n\nWith razor-sharp Savvy and just enough Moxie to direct the cast when panic sets in, you read the Storyline like a script. Just remember that knowing how the scene is supposed to end doesn't guarantee you'll make it to the credits.",
+    "stats": {
+      "mettle": 1,
+      "moxie": 3,
+      "hustle": 1,
+      "savvy": 5,
+      "grit": 1
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Filmmaker",
+      "Genre Savvy",
+      "Critic"
+    ],
+    "notes": "Novel baseline stats from The Game at Carousel — ready for tabletop homebrew tuning and custom card text."
+  },
+  {
+    "id": "final-girl",
+    "name": "The Final Girl",
+    "shortName": "Final Girl",
+    "category": "Major",
+    "status": "reference",
+    "source": "Novel Reference (Rob Lastrel)",
+    "tagline": "When everyone else falls, you are the one left standing as the credits roll.",
+    "description": "You are the Final Girl—the beating heart of the horror story and the monster's ultimate foil. You may not start out looking like a hero, yet when the lights go out and the body count climbs, an iron resilience awakens inside you.\n\nBacked by unmatched Grit and balanced across every discipline, you endure what breaks everyone else. Your burden is heavy: Carousel expects you to outlast the nightmare and bring your castmates back when the reel ends.",
+    "stats": {
+      "mettle": 3,
+      "moxie": 2,
+      "hustle": 2,
+      "savvy": 2,
+      "grit": 5
+    },
+    "plotArmor": 14,
+    "aspects": [
+      "Survivor",
+      "Resourceful",
+      "Resolute"
+    ],
+    "notes": "Novel baseline stats (Plot Armor 14) from The Game at Carousel — ready for tabletop homebrew tuning (GMs may normalize to 11 for starting parity or keep 14 as a marquee lead)."
+  },
+  {
+    "id": "athlete",
+    "name": "The Athlete",
+    "shortName": "Athlete",
+    "category": "Major",
+    "status": "reference",
+    "source": "Novel Reference (Rob Lastrel)",
+    "tagline": "Faster, stronger, tougher—until the monster stops playing fair.",
+    "description": "You are the Athlete. Peak conditioning, explosive Mettle, and relentless stamina make you the cast's frontline protector and first responder when the chase begins. Doors yield to your shoulder, sprints belong to your stride, and bruises barely slow you down.\n\nYour weakness isn't strength—it's reading between the lines. Lean on your teammates to decode the Omen so you can spend your raw power where it actually counts.",
+    "stats": {
+      "mettle": 4,
+      "moxie": 1,
+      "hustle": 3,
+      "savvy": 0,
+      "grit": 4
+    },
+    "plotArmor": 12,
+    "aspects": [
+      "Competitor",
+      "Protector",
+      "Sprinter"
+    ],
+    "notes": "Novel baseline stats (Plot Armor 12) from The Game at Carousel — ready for tabletop homebrew tuning."
+  },
+  {
+    "id": "comedian",
+    "name": "The Comedian",
+    "shortName": "Comedian",
+    "category": "Major",
+    "status": "reference",
+    "source": "Novel Reference (Rob Lastrel)",
+    "tagline": "Laugh in the face of death—just don't become the punchline.",
+    "description": "You are the Comedian. Quick-witted, disarming, and impossible to ignore, you weaponize humor and bravado to break tension, distract threats, and poke holes in a monster's solemn dread. With standout Moxie, nimble Hustle, and sharp Savvy, you dance around danger that flattens more serious players.\n\nThe catch? Your Grit is razor-thin. When the jokes stop working and the horror turns dead serious, you have to outmaneuver the kill before it lands.",
+    "stats": {
+      "mettle": 1,
+      "moxie": 4,
+      "hustle": 3,
+      "savvy": 3,
+      "grit": 0
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Comic Relief",
+      "Heckler",
+      "Trickster"
+    ],
+    "notes": "Novel baseline stats from The Game at Carousel — ready for tabletop homebrew tuning."
+  },
+  {
+    "id": "wallflower",
+    "name": "The Wallflower",
+    "shortName": "Wallflower",
+    "category": "Minor",
+    "status": "reference",
+    "source": "Novel Reference (Rob Lastrel)",
+    "tagline": "Nobody notices you until it's already too late for them.",
+    "description": "You are the Wallflower. Quiet, observant, and easily underestimated, you blend into the background while louder castmates draw the monster's gaze. Being overlooked is your deadliest asset: you slip past patrols, catch subtle clues, and stay off the killer's radar until the decisive moment.\n\nIn a town that rewards spectacle, surviving by staying quiet takes discipline—and knowing the exact second to step into the spotlight.",
+    "stats": {
+      "mettle": 1,
+      "moxie": 2,
+      "hustle": 3,
+      "savvy": 3,
+      "grit": 1
+    },
+    "plotArmor": 10,
+    "aspects": [
+      "Overlooked",
+      "Observer",
+      "Confidant"
+    ],
+    "notes": "Novel baseline stats (Plot Armor 10) from The Game at Carousel — ready for tabletop homebrew tuning."
+  },
+  {
+    "id": "eye-candy",
+    "name": "The Eye Candy",
+    "shortName": "Eye Candy",
+    "category": "Major",
+    "status": "draft",
+    "source": "Novel Reference (Draft Stats)",
+    "tagline": "All eyes are on you—make sure the camera loves every second.",
+    "description": "You are the Eye Candy. Magnetic, charismatic, and effortlessly commanding of the frame, you sway NPCs, rally shaken allies, and hold a room's attention with a single look. Horror movies love to underestimate you—which gives you every opening to steal the scene.\n\nUse your natural Moxie to bend social dynamics and keep the Storyline spinning in your favor.",
+    "stats": {
+      "mettle": 1,
+      "moxie": 4,
+      "hustle": 2,
+      "savvy": 2,
+      "grit": 2
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Charmer",
+      "Heartbreaker",
+      "Spotlight"
+    ],
+    "notes": "Draft template: exact starting stat array (1/4/2/2/2 = 11) and Aspects are provisional placeholders for the GM to customize."
+  },
+  {
+    "id": "bruiser",
+    "name": "The Bruiser",
+    "shortName": "Bruiser",
+    "category": "Specialist",
+    "status": "draft",
+    "source": "Novel Reference (Draft Stats)",
+    "tagline": "If it bleeds, it can be broken.",
+    "description": "You are the Bruiser. Pure, uncompromising physical force wrapped in stubborn endurance. When doors won't budge, barricades need holding, or a slasher needs to be thrown through a wall, the cast turns to you.\n\nYou hit harder and soak more punishment than almost anyone in Carousel—just make sure someone clever is watching for traps you can't punch.",
+    "stats": {
+      "mettle": 5,
+      "moxie": 1,
+      "hustle": 1,
+      "savvy": 0,
+      "grit": 4
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Enforcer",
+      "Brawler",
+      "Heavy"
+    ],
+    "notes": "Draft template: exact starting stat array (5/1/1/0/4 = 11) and Aspects are provisional placeholders for the GM to customize."
+  },
+  {
+    "id": "outsider",
+    "name": "The Outsider",
+    "shortName": "Outsider",
+    "category": "Specialist",
+    "status": "draft",
+    "source": "Novel Reference (Draft Stats)",
+    "tagline": "You never fit in with the crowd—and that might be what saves you.",
+    "description": "You are the Outsider. Guarded, streetwise, and fiercely independent, you walk the edges of the group and see what polite company refuses to acknowledge. Agile Hustle and sharp Savvy let you scout ahead, slip away from danger, and follow leads nobody else dares touch.\n\nTrust doesn't come easily, yet in Carousel, lone wolves still need a pack to make it to dawn.",
+    "stats": {
+      "mettle": 2,
+      "moxie": 1,
+      "hustle": 3,
+      "savvy": 3,
+      "grit": 2
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Loner",
+      "Rebel",
+      "Drifter"
+    ],
+    "notes": "Draft template: exact starting stat array (2/1/3/3/2 = 11) and Aspects are provisional placeholders for the GM to customize."
+  },
+  {
+    "id": "doctor",
+    "name": "The Doctor",
+    "shortName": "Doctor",
+    "category": "Specialist",
+    "status": "draft",
+    "source": "Novel Reference (Draft Stats)",
+    "tagline": "Keep them breathing until the final reel.",
+    "description": "You are the Doctor. Calm under blood and sirens, you combine clinical Savvy with steady hands to patch wounds, diagnose strange afflictions, and keep the cast upright when the Storyline turns brutal.\n\nBetween autopsies that reveal how a monster kills and field triage that denies it another victim, your knowledge keeps the whole party in the game.",
+    "stats": {
+      "mettle": 1,
+      "moxie": 2,
+      "hustle": 2,
+      "savvy": 4,
+      "grit": 2
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Healer",
+      "Surgeon",
+      "Diagnostician"
+    ],
+    "notes": "Draft template: exact starting stat array (1/2/2/4/2 = 11) and Aspects are provisional placeholders for the GM to customize."
+  },
+  {
+    "id": "psychic",
+    "name": "The Psychic",
+    "shortName": "Psychic",
+    "category": "Specialist",
+    "status": "draft",
+    "source": "Novel Reference (Draft Stats)",
+    "tagline": "The spirits whisper in Carousel—and they are screaming.",
+    "description": "You are the Psychic. Tuned to echoes, hauntings, and unseen threads of fate, you pierce supernatural mysteries that leave mundane investigators blind. Your towering Savvy and resilient Grit let you endure visions that would fracture ordinary minds.\n\nPhysical brawls are your nightmare, so stay behind your allies while you pull the monster's secrets out of the dark.",
+    "stats": {
+      "mettle": 0,
+      "moxie": 2,
+      "hustle": 1,
+      "savvy": 5,
+      "grit": 3
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Medium",
+      "Seer",
+      "Sensitive"
+    ],
+    "notes": "Draft template: exact starting stat array (0/2/1/5/3 = 11) and Aspects are provisional placeholders for the GM to customize."
+  },
+  {
+    "id": "soldier",
+    "name": "The Soldier",
+    "shortName": "Soldier",
+    "category": "Specialist",
+    "status": "draft",
+    "source": "Novel Reference (Draft Stats)",
+    "tagline": "Discipline, firepower, and nerve when the dark pushes back.",
+    "description": "You are the Soldier. Trained for crisis and hardened under fire, you bring tactical grit, decisive Mettle, and cool nerve to scenarios meant to induce panic. You establish perimeters, secure exits, and put down threats with lethal efficiency.\n\nJust remember that Carousel's monsters rarely obey conventional rules of engagement—brute force buys time, not victory.",
+    "stats": {
+      "mettle": 4,
+      "moxie": 1,
+      "hustle": 2,
+      "savvy": 1,
+      "grit": 3
+    },
+    "plotArmor": 11,
+    "aspects": [
+      "Tactician",
+      "Marksman",
+      "Veteran"
+    ],
+    "notes": "Draft template: exact starting stat array (4/1/2/1/3 = 11) and Aspects are provisional placeholders for the GM to customize."
+  }
+]

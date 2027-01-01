@@ -1,0 +1,420 @@
+/* ==========================================================================
+   THE GAME AT CAROUSEL — Design Tokens & Theme System
+   Matinee Velvet (Dark) & Archival Playbill (Light)
+   ========================================================================== */
+
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier Prime', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Matinee Velvet Palette */
+  --bg: #111013;
+  --bg-elevated: #151318;
+  --surface: #19171c;
+  --surface-2: #221f26;
+  --surface-3: #2b2731;
+  --surface-hover: #27232c;
+
+  --ink: #eee9e0;
+  --ink-strong: #f9f5ee;
+  --muted: #a59da8;
+  --faint: #756d7a;
+
+  --border: #302b36;
+  --border-strong: #473f50;
+  --border-frame: rgba(212, 181, 129, 0.36);
+  --border-frame-inner: rgba(212, 181, 129, 0.2);
+
+  /* Brand Accents — Red Wallpaper Crimson & Vintage Marquee Brass */
+  --accent: #c43642;
+  --accent-hover: #df4b57;
+  --accent-soft: rgba(196, 54, 66, 0.16);
+  --accent-border: rgba(223, 75, 87, 0.45);
+  --accent-ink: #fdf9f6;
+
+  --brass: #d4b581;
+  --brass-hover: #e4c99a;
+  --brass-soft: rgba(212, 181, 129, 0.13);
+  --brass-border: rgba(212, 181, 129, 0.35);
+
+  /* Red Wallpaper Showcase Surface */
+  --red-wallpaper-bg: #1d1013;
+  --red-wallpaper-surface: #251418;
+  --red-wallpaper-border: rgba(196, 54, 66, 0.45);
+  --red-wallpaper-pattern: rgba(212, 72, 84, 0.085);
+
+  /* Sheet Header Bar */
+  --sheet-bar-bg: #26212c;
+  --sheet-bar-ink: #f4eee4;
+  --sheet-bar-border: rgba(212, 181, 129, 0.35);
+
+  /* Status Badges */
+  --status-confirmed-fg: #7fd4a6;
+  --status-confirmed-bg: rgba(99, 189, 140, 0.14);
+  --status-confirmed-border: rgba(127, 212, 166, 0.35);
+
+  --status-reference-fg: #dfbe84;
+  --status-reference-bg: rgba(212, 181, 129, 0.14);
+  --status-reference-border: rgba(212, 181, 129, 0.38);
+
+  --status-draft-fg: #b9a3de;
+  --status-draft-bg: rgba(169, 130, 227, 0.14);
+  --status-draft-border: rgba(185, 163, 222, 0.35);
+
+  /* Canonical Ticket Color Tokens (Dark — luminous yet dignified) */
+  --ticket-insight-fg: #7cb9ee;
+  --ticket-insight-bg: rgba(90, 158, 220, 0.14);
+  --ticket-insight-border: rgba(124, 185, 238, 0.42);
+
+  --ticket-buff-fg: #74cfa0;
+  --ticket-buff-bg: rgba(82, 184, 132, 0.14);
+  --ticket-buff-border: rgba(116, 207, 160, 0.42);
+
+  --ticket-action-fg: #ef6e7a;
+  --ticket-action-bg: rgba(216, 68, 82, 0.16);
+  --ticket-action-border: rgba(239, 110, 122, 0.45);
+
+  --ticket-rule-fg: #b994f0;
+  --ticket-rule-bg: rgba(156, 114, 224, 0.15);
+  --ticket-rule-border: rgba(185, 148, 240, 0.42);
+
+  --ticket-debuff-fg: #eba25e;
+  --ticket-debuff-bg: rgba(224, 138, 62, 0.15);
+  --ticket-debuff-border: rgba(235, 162, 94, 0.44);
+
+  --ticket-perk-fg: #ea8eb8;
+  --ticket-perk-bg: rgba(220, 112, 162, 0.15);
+  --ticket-perk-border: rgba(234, 142, 184, 0.42);
+
+  --ticket-healing-fg: #a6ded8;
+  --ticket-healing-bg: rgba(146, 206, 200, 0.14);
+  --ticket-healing-border: rgba(166, 222, 216, 0.42);
+
+  --ticket-neutral-fg: #d4b581;
+  --ticket-neutral-bg: rgba(212, 181, 129, 0.13);
+  --ticket-neutral-border: rgba(212, 181, 129, 0.38);
+
+  /* Fate Dice Colors */
+  --fate-plus-fg: #74cfa0;
+  --fate-plus-bg: rgba(82, 184, 132, 0.15);
+  --fate-minus-fg: #ef6e7a;
+  --fate-minus-bg: rgba(216, 68, 82, 0.16);
+  --fate-blank-fg: var(--muted);
+  --fate-blank-bg: var(--surface-2);
+
+  /* Shadows & Overlays */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.62);
+  --backdrop: rgba(8, 7, 10, 0.72);
+  --topbar-bg: rgba(17, 16, 19, 0.9);
+  --sprocket-hole: rgba(212, 181, 129, 0.24);
+  --hatch-color: rgba(238, 233, 224, 0.26);
+
+  /* Radii & Motion */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 150ms;
+
+  /* Z-index Scale */
+  --z-topbar: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+}
+
+/* ==========================================================================
+   Archival Playbill Theme (Light)
+   ========================================================================== */
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f0e6;
+  --bg-elevated: #eee8db;
+  --surface: #fffdf8;
+  --surface-2: #f3ede1;
+  --surface-3: #e8e0d0;
+  --surface-hover: #efe8da;
+
+  --ink: #1c191f;
+  --ink-strong: #0e0c11;
+  --muted: #5f5763;
+  --faint: #847a89;
+
+  --border: #d9d0c0;
+  --border-strong: #bcae98;
+  --border-frame: rgba(141, 109, 52, 0.5);
+  --border-frame-inner: rgba(141, 109, 52, 0.26);
+
+  --accent: #9e2430;
+  --accent-hover: #b82d3b;
+  --accent-soft: rgba(158, 36, 48, 0.1);
+  --accent-border: rgba(158, 36, 48, 0.4);
+  --accent-ink: #fffdf8;
+
+  --brass: #8d6d34;
+  --brass-hover: #735726;
+  --brass-soft: rgba(141, 109, 52, 0.11);
+  --brass-border: rgba(141, 109, 52, 0.38);
+
+  /* Red Wallpaper Showcase Surface (Archival Crimson Paper) */
+  --red-wallpaper-bg: #f8ecec;
+  --red-wallpaper-surface: #fffaf9;
+  --red-wallpaper-border: rgba(158, 36, 48, 0.36);
+  --red-wallpaper-pattern: rgba(158, 36, 48, 0.065);
+
+  /* Sheet Header Bar */
+  --sheet-bar-bg: #1e1b22;
+  --sheet-bar-ink: #fbf8f1;
+  --sheet-bar-border: #1e1b22;
+
+  /* Status Badges */
+  --status-confirmed-fg: #1d6b43;
+  --status-confirmed-bg: rgba(29, 107, 67, 0.1);
+  --status-confirmed-border: rgba(29, 107, 67, 0.32);
+
+  --status-reference-fg: #7f5f24;
+  --status-reference-bg: rgba(141, 109, 52, 0.12);
+  --status-reference-border: rgba(141, 109, 52, 0.36);
+
+  --status-draft-fg: #5e3d94;
+  --status-draft-bg: rgba(94, 61, 148, 0.1);
+  --status-draft-border: rgba(94, 61, 148, 0.3);
+
+  /* Canonical Ticket Color Tokens (Light — deep print inks) */
+  --ticket-insight-fg: #1b5c96;
+  --ticket-insight-bg: rgba(27, 92, 150, 0.1);
+  --ticket-insight-border: rgba(27, 92, 150, 0.38);
+
+  --ticket-buff-fg: #1c6e46;
+  --ticket-buff-bg: rgba(28, 110, 70, 0.1);
+  --ticket-buff-border: rgba(28, 110, 70, 0.36);
+
+  --ticket-action-fg: #9e212e;
+  --ticket-action-bg: rgba(158, 33, 46, 0.1);
+  --ticket-action-border: rgba(158, 33, 46, 0.4);
+
+  --ticket-rule-fg: #60389c;
+  --ticket-rule-bg: rgba(96, 56, 156, 0.1);
+  --ticket-rule-border: rgba(96, 56, 156, 0.36);
+
+  --ticket-debuff-fg: #a45112;
+  --ticket-debuff-bg: rgba(164, 81, 18, 0.11);
+  --ticket-debuff-border: rgba(164, 81, 18, 0.38);
+
+  --ticket-perk-fg: #9e2e63;
+  --ticket-perk-bg: rgba(158, 46, 99, 0.1);
+  --ticket-perk-border: rgba(158, 46, 99, 0.36);
+
+  --ticket-healing-fg: #206863;
+  --ticket-healing-bg: rgba(32, 104, 99, 0.1);
+  --ticket-healing-border: rgba(32, 104, 99, 0.36);
+
+  --ticket-neutral-fg: #6e5428;
+  --ticket-neutral-bg: rgba(110, 84, 40, 0.1);
+  --ticket-neutral-border: rgba(110, 84, 40, 0.34);
+
+  /* Fate Dice Colors */
+  --fate-plus-fg: #1c6e46;
+  --fate-plus-bg: rgba(28, 110, 70, 0.12);
+  --fate-minus-fg: #9e212e;
+  --fate-minus-bg: rgba(158, 33, 46, 0.12);
+  --fate-blank-fg: var(--muted);
+  --fate-blank-bg: var(--surface-2);
+
+  /* Shadows & Overlays */
+  --shadow-sm: 0 1px 4px rgba(28, 25, 31, 0.07);
+  --shadow-md: 0 6px 20px rgba(28, 25, 31, 0.11);
+  --shadow-lg: 0 18px 48px rgba(28, 25, 31, 0.18);
+  --backdrop: rgba(28, 24, 30, 0.48);
+  --topbar-bg: rgba(245, 240, 230, 0.92);
+  --sprocket-hole: rgba(141, 109, 52, 0.34);
+  --hatch-color: rgba(28, 25, 31, 0.28);
+}
+
+/* ==========================================================================
+   Ticket Token Utility Mixins (works on badges, cards, and borders)
+   ========================================================================== */
+
+.ticket-insight {
+  --ticket-fg: var(--ticket-insight-fg);
+  --ticket-bg: var(--ticket-insight-bg);
+  --ticket-border: var(--ticket-insight-border);
+}
+.ticket-buff {
+  --ticket-fg: var(--ticket-buff-fg);
+  --ticket-bg: var(--ticket-buff-bg);
+  --ticket-border: var(--ticket-buff-border);
+}
+.ticket-action {
+  --ticket-fg: var(--ticket-action-fg);
+  --ticket-bg: var(--ticket-action-bg);
+  --ticket-border: var(--ticket-action-border);
+}
+.ticket-rule {
+  --ticket-fg: var(--ticket-rule-fg);
+  --ticket-bg: var(--ticket-rule-bg);
+  --ticket-border: var(--ticket-rule-border);
+}
+.ticket-debuff {
+  --ticket-fg: var(--ticket-debuff-fg);
+  --ticket-bg: var(--ticket-debuff-bg);
+  --ticket-border: var(--ticket-debuff-border);
+}
+.ticket-perk {
+  --ticket-fg: var(--ticket-perk-fg);
+  --ticket-bg: var(--ticket-perk-bg);
+  --ticket-border: var(--ticket-perk-border);
+}
+.ticket-healing {
+  --ticket-fg: var(--ticket-healing-fg);
+  --ticket-bg: var(--ticket-healing-bg);
+  --ticket-border: var(--ticket-healing-border);
+}
+.ticket-neutral {
+  --ticket-fg: var(--ticket-neutral-fg);
+  --ticket-bg: var(--ticket-neutral-bg);
+  --ticket-border: var(--ticket-neutral-border);
+}
+
+/* ==========================================================================
+   Base Reset & Typography Defaults
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: var(--ink-strong);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--brass);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+
+a:hover {
+  color: var(--brass-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink-strong);
+}
+
+/* Theme Icon Visibility */
+html[data-theme="dark"] .icon-moon { display: none; }
+html[data-theme="dark"] .icon-sun { display: block; }
+html[data-theme="light"] .icon-sun { display: none; }
+html[data-theme="light"] .icon-moon { display: block; }
+
+/* Accessibility & State Helpers */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.5rem 0.9rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.print-only {
+  display: none;
+}
+
+/* Subtle Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 2px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+}

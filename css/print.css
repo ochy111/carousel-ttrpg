@@ -1,0 +1,387 @@
+/* ==========================================================================
+   THE GAME AT CAROUSEL — Print Stylesheet
+   Crisp Black-and-White Fate Core Character Sheets & Cut-Out Trope Cards
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: letter landscape;
+    margin: 0.4in;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.35;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hide Interactive Application Chrome */
+  .skip-link,
+  .topbar,
+  .sprocket-rule,
+  #app-root,
+  #modal-root,
+  #search-modal,
+  #dice-drawer,
+  #toast-container,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Show Dedicated Print Container */
+  #print-root,
+  .print-only {
+    display: block !important;
+    width: 100%;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     Landscape Fate Core Character Sheet (.print-sheet)
+     ------------------------------------------------------------------------ */
+
+  .print-sheet {
+    width: 100%;
+    color: #000000;
+    background: #ffffff;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-sheet-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12pt;
+    align-items: center;
+    padding-bottom: 8pt;
+    margin-bottom: 10pt;
+    border-bottom: 2pt solid #000000;
+  }
+
+  .print-sheet-brand {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 2pt;
+  }
+
+  .print-sheet-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22pt;
+    font-weight: 700;
+    line-height: 1.05;
+    color: #000000;
+    margin: 0;
+  }
+
+  .print-sheet-sub {
+    font-size: 8.5pt;
+    color: #222222;
+    margin-top: 2pt;
+  }
+
+  .print-fate-medallion {
+    display: flex;
+    align-items: center;
+    gap: 10pt;
+  }
+
+  .print-fate-circle {
+    width: 64pt;
+    height: 64pt;
+    border: 2pt solid #000000;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .print-fate-circle small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .print-fate-circle strong {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19pt;
+    line-height: 1;
+  }
+
+  .print-sheet-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 14pt;
+    align-items: start;
+  }
+
+  .print-section {
+    border: 1pt solid #000000;
+    margin-bottom: 9pt;
+    break-inside: avoid;
+  }
+
+  .print-section-bar {
+    background: #111111 !important;
+    color: #ffffff !important;
+    padding: 3.5pt 7pt;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .print-section-body {
+    padding: 6pt 8pt;
+  }
+
+  .print-aspect-row {
+    padding: 3.5pt 0;
+    border-bottom: 0.75pt solid #bbbbbb;
+  }
+
+  .print-aspect-row:last-child {
+    border-bottom: none;
+  }
+
+  .print-aspect-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #444444;
+  }
+
+  .print-aspect-val {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 11.5pt;
+    font-weight: 700;
+    min-height: 14pt;
+  }
+
+  .print-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8pt;
+    padding: 3.5pt 0;
+    border-bottom: 0.75pt solid #cccccc;
+  }
+
+  .print-stat-row:last-child {
+    border-bottom: none;
+  }
+
+  .print-stat-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 11.5pt;
+    font-weight: 700;
+  }
+
+  .print-stat-desc {
+    font-size: 7.5pt;
+    color: #333333;
+  }
+
+  .print-stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13pt;
+    font-weight: 700;
+    min-width: 24pt;
+    text-align: center;
+    border: 1pt solid #000000;
+    padding: 2pt 5pt;
+  }
+
+  .print-plot-armor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6pt;
+    padding-top: 6pt;
+    border-top: 1.5pt dashed #000000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .print-stress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4pt 0;
+  }
+
+  .print-stress-boxes {
+    display: flex;
+    gap: 5pt;
+  }
+
+  .print-stress-box {
+    width: 22pt;
+    height: 22pt;
+    border: 1.25pt solid #000000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    font-weight: 700;
+  }
+
+  .print-stress-box.checked {
+    background: #111111 !important;
+    color: #ffffff !important;
+  }
+
+  .print-stress-box.locked {
+    color: #666666;
+    background-image:
+      repeating-linear-gradient(45deg, transparent 0 3pt, #555555 3pt 4pt),
+      repeating-linear-gradient(-45deg, transparent 0 3pt, #555555 3pt 4pt) !important;
+  }
+
+  .print-consequence-row {
+    display: grid;
+    grid-template-columns: 74pt 1fr;
+    gap: 6pt;
+    align-items: center;
+    padding: 3.5pt 0;
+    border-bottom: 0.75pt solid #cccccc;
+  }
+
+  .print-consequence-row:last-child {
+    border-bottom: none;
+  }
+
+  .print-trope-list-item {
+    padding: 4pt 0;
+    border-bottom: 0.75pt solid #cccccc;
+  }
+
+  .print-trope-list-item:last-child {
+    border-bottom: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     Printable Art Deco Trope Cards (.print-cards-grid & .print-ticket-card)
+     ------------------------------------------------------------------------ */
+
+  .print-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14pt;
+  }
+
+  .print-ticket-card {
+    position: relative;
+    border: 1.5pt solid #000000;
+    padding: 10pt 11pt;
+    background: #ffffff;
+    color: #000000;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-ticket-card::before {
+    content: '';
+    position: absolute;
+    inset: 3pt;
+    border: 0.6pt solid #000000;
+    pointer-events: none;
+  }
+
+  .print-ticket-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6pt;
+    text-align: center;
+    padding-bottom: 5pt;
+    margin-bottom: 6pt;
+    border-bottom: 1pt solid #000000;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .print-ticket-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 0.75pt solid #000000;
+    margin-bottom: 6pt;
+  }
+
+  .print-ticket-meta-cell {
+    padding: 3pt 4pt;
+    border-right: 0.75pt solid #000000;
+    font-size: 7.5pt;
+  }
+
+  .print-ticket-meta-cell:last-child {
+    border-right: none;
+  }
+
+  .print-ticket-meta-cell small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 5.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #444444;
+  }
+
+  .print-ticket-meta-cell strong {
+    font-weight: 700;
+  }
+
+  .print-ticket-divider {
+    text-align: center;
+    font-size: 8pt;
+    letter-spacing: 0.35em;
+    margin: 4pt 0 6pt;
+    color: #000000;
+  }
+
+  .print-ticket-body {
+    font-size: 8.5pt;
+    line-height: 1.4;
+  }
+
+  .print-ticket-flavor {
+    margin-top: 6pt;
+    padding-top: 5pt;
+    border-top: 0.75pt dashed #666666;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 9.5pt;
+    color: #222222;
+  }
+}
