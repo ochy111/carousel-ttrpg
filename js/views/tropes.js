@@ -162,8 +162,163 @@ function clearTropeRouteId() {
   }
 }
 
-function openTropeFormModal(ctx, existing = null) {
+function openGitHubSyncModal(ctx, { onConnected = null } = {}) {
+  const cfg = ctx.store.getGitHubConfig();
+  const connected = ctx.store.isGitHubConnected();
+
+  const modalHtml = `
+    <div class="modal-header">
+      <div class="row wrap" style="gap:0.5rem;">
+        <h2 class="serif">GM GitHub Live Sync</h2>
+        <span class="badge ${connected ? 'badge-confirmed' : 'badge-reference'}">
+          ${connected ? 'Connected' : 'Not Connected'}
+        </span>
+      </div>
+      <button type="button" class="btn btn-icon btn-ghost" data-close-modal aria-label="Close modal">✕</button>
+    </div>
+    <form id="gh-sync-modal-form" class="modal-body stack">
+      <p class="muted" style="font-size:0.88rem;line-height:1.5;">
+        Connect once on the GM's device so hitting <strong>Save</strong> on any new or edited Trope immediately pushes
+        <code>data/tropes.json</code> to GitHub and goes live for all players. Your token stays strictly in this
+        browser's <code>localStorage</code> and is never committed to the repo.
+      </p>
+
+      <div class="panel stack" style="gap:0.45rem;padding:0.8rem 0.95rem;background:var(--bg-elevated);">
+        <div class="field-label" style="margin:0;">One-Time Token Setup (Repo Owner)</div>
+        <ol style="margin:0;padding-left:1.25rem;font-size:0.83rem;line-height:1.55;color:var(--ink);">
+          <li>
+            Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-Grained Personal Access Tokens ↗</a>
+            (signed in as <code>${escapeHtml(cfg.owner)}</code>).
+          </li>
+          <li>Under <strong>Repository access</strong>, pick <strong>Only select repositories</strong> → <code>${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</code>.</li>
+          <li>Under <strong>Repository permissions → Contents</strong>, set <strong>Access: Read and write</strong>, then generate and paste the token below.</li>
+        </ol>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="gh-modal-token">GitHub Personal Access Token</label>
+        <div class="row" style="gap:0.45rem;">
+          <input
+            id="gh-modal-token"
+            class="input mono"
+            type="password"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="github_pat_..."
+            value="${escapeHtml(cfg.token || '')}"
+            style="flex:1;"
+          />
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-gh-modal-toggle-token">Show</button>
+        </div>
+        ${
+          connected && cfg.connectedUser
+            ? `<div class="muted" style="font-size:0.78rem;margin-top:0.25rem;">Connected as <strong>@${escapeHtml(cfg.connectedUser)}</strong> → <code>${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</code> (<code>${escapeHtml(cfg.branch)}</code>)</div>`
+            : ''
+        }
+      </div>
+
+      <details ${!cfg.owner || !cfg.repo ? 'open' : ''}>
+        <summary class="muted" style="cursor:pointer;font-size:0.82rem;user-select:none;">
+          Repository settings (<code>${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</code> · branch <code>${escapeHtml(cfg.branch)}</code>)
+        </summary>
+        <div class="form-grid" style="margin-top:0.65rem;">
+          <div class="field">
+            <label class="field-label" for="gh-modal-owner">Owner</label>
+            <input id="gh-modal-owner" class="input mono" type="text" required value="${escapeHtml(cfg.owner)}" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="gh-modal-repo">Repository</label>
+            <input id="gh-modal-repo" class="input mono" type="text" required value="${escapeHtml(cfg.repo)}" />
+          </div>
+          <div class="field span-2">
+            <label class="field-label" for="gh-modal-branch">Branch</label>
+            <input id="gh-modal-branch" class="input mono" type="text" required value="${escapeHtml(cfg.branch)}" />
+          </div>
+        </div>
+      </details>
+
+      <div id="gh-modal-feedback" class="live-sync-feedback hidden" role="status"></div>
+    </form>
+    <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;">
+      <div>
+        ${
+          connected
+            ? `<button type="button" class="btn btn-sm btn-danger" id="btn-gh-modal-disconnect">Disconnect</button>`
+            : ''
+        }
+      </div>
+      <div class="row wrap" style="gap:0.45rem;">
+        <button type="button" class="btn btn-ghost" data-close-modal>Close</button>
+        <button type="submit" form="gh-sync-modal-form" class="btn btn-primary" id="btn-gh-modal-connect">
+          ${connected ? 'Verify & Update' : 'Verify & Connect'}
+        </button>
+      </div>
+    </div>
+  `;
+
+  ctx.openModal(modalHtml, {
+    onMount(modalEl, close) {
+      const form = modalEl.querySelector('#gh-sync-modal-form');
+      const tokenInput = modalEl.querySelector('#gh-modal-token');
+      const toggleBtn = modalEl.querySelector('#btn-gh-modal-toggle-token');
+      const submitBtn = modalEl.querySelector('#btn-gh-modal-connect');
+      const feedbackEl = modalEl.querySelector('#gh-modal-feedback');
+
+      const showFeedback = (msg, kind = 'info') => {
+        feedbackEl.textContent = msg;
+        feedbackEl.className = `live-sync-feedback live-sync-feedback-${kind}`;
+      };
+
+      toggleBtn?.addEventListener('click', () => {
+        const isPass = tokenInput.type === 'password';
+        tokenInput.type = isPass ? 'text' : 'password';
+        toggleBtn.textContent = isPass ? 'Hide' : 'Show';
+      });
+
+      modalEl.querySelector('#btn-gh-modal-disconnect')?.addEventListener('click', () => {
+        ctx.store.disconnectGitHub();
+        close();
+        ctx.toast('Disconnected GitHub Live Sync on this browser.', 'info');
+        ctx.rerender();
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const owner = modalEl.querySelector('#gh-modal-owner').value.trim();
+        const repo = modalEl.querySelector('#gh-modal-repo').value.trim();
+        const branch = modalEl.querySelector('#gh-modal-branch').value.trim() || 'main';
+        const token = tokenInput.value.trim();
+
+        submitBtn.disabled = true;
+        const prevText = submitBtn.textContent;
+        submitBtn.textContent = 'Verifying…';
+        showFeedback('Checking repository access on GitHub…', 'info');
+
+        try {
+          const verified = await ctx.store.connectGitHub({ owner, repo, branch, token });
+          close();
+          ctx.toast(
+            `GitHub Live Sync connected to ${verified.repoFullName} (${verified.branch})!`,
+            'success'
+          );
+          if (typeof onConnected === 'function') {
+            onConnected(verified);
+          } else {
+            ctx.rerender();
+          }
+        } catch (err) {
+          showFeedback(err.message || 'Could not connect to GitHub.', 'error');
+          submitBtn.disabled = false;
+          submitBtn.textContent = prevText;
+        }
+      });
+    },
+  });
+}
+
+function openTropeFormModal(ctx, existing = null, prefill = null) {
   const isEdit = Boolean(existing);
+  const seed = existing || prefill || null;
   const archetypes = ctx.store.list('archetypes');
   const allTropes = ctx.store.list('tropes');
   const archetypeChoices = Array.from(
@@ -175,7 +330,7 @@ function openTropeFormModal(ctx, existing = null) {
     ])
   ).sort(compareArchetypes);
 
-  const curMechanic = existing?.mechanicTag || '';
+  const curMechanic = seed?.mechanicTag || '';
   const hasCustomMechanic = curMechanic && curMechanic !== 'd6-stat-drop';
 
   const modalHtml = `
@@ -187,7 +342,7 @@ function openTropeFormModal(ctx, existing = null) {
       <div class="form-grid">
         <div class="field span-2">
           <label class="field-label" for="trope-name">Trope Name</label>
-          <input id="trope-name" class="input" type="text" required placeholder="e.g., Right Tool for the Job" value="${escapeHtml(existing?.name || '')}" />
+          <input id="trope-name" class="input" type="text" required placeholder="e.g., Right Tool for the Job" value="${escapeHtml(seed?.name || '')}" />
         </div>
 
         <div class="field">
@@ -198,7 +353,7 @@ function openTropeFormModal(ctx, existing = null) {
             type="text"
             list="trope-archetype-datalist"
             placeholder="Archetype name or General"
-            value="${escapeHtml(normalizeArch(existing?.archetype || 'General'))}"
+            value="${escapeHtml(normalizeArch(seed?.archetype || 'General'))}"
           />
           <datalist id="trope-archetype-datalist">
             ${archetypeChoices.map((c) => `<option value="${escapeHtml(c)}"></option>`).join('')}
@@ -210,28 +365,28 @@ function openTropeFormModal(ctx, existing = null) {
           <select id="trope-type" class="select">
             ${CANONICAL_TYPES.map((type) => {
               const info = TICKET_TYPES[type];
-              return `<option value="${escapeHtml(type)}"${(existing?.type || 'Insight') === type ? ' selected' : ''}>${escapeHtml(type)} (${escapeHtml(info.ticket)})</option>`;
+              return `<option value="${escapeHtml(type)}"${(seed?.type || 'Insight') === type ? ' selected' : ''}>${escapeHtml(type)} (${escapeHtml(info.ticket)})</option>`;
             }).join('')}
           </select>
         </div>
 
         <div class="field">
           <label class="field-label" for="trope-aspect">Aspect Prerequisite (optional)</label>
-          <input id="trope-aspect" class="input" type="text" placeholder="e.g., Researcher, Craven (leave blank for ---)" value="${escapeHtml(existing?.aspect || '')}" />
+          <input id="trope-aspect" class="input" type="text" placeholder="e.g., Researcher, Craven (leave blank for ---)" value="${escapeHtml(seed?.aspect || '')}" />
         </div>
 
         <div class="field">
           <label class="field-label" for="trope-stat">Stat Used</label>
           <select id="trope-stat" class="select">
             ${STAT_OPTIONS.map(
-              (s) => `<option value="${escapeHtml(s)}"${(existing?.statUsed || 'Savvy') === s ? ' selected' : ''}>${escapeHtml(s)}</option>`
+              (s) => `<option value="${escapeHtml(s)}"${(seed?.statUsed || 'Savvy') === s ? ' selected' : ''}>${escapeHtml(s)}</option>`
             ).join('')}
           </select>
         </div>
 
         <div class="field span-2">
           <label class="field-label" for="trope-cost">Cost (optional)</label>
-          <input id="trope-cost" class="input" type="text" placeholder="e.g., 1 Narrative Momentum (blank = Passive)" value="${escapeHtml(existing?.cost || '')}" />
+          <input id="trope-cost" class="input" type="text" placeholder="e.g., 1 Narrative Momentum (blank = Passive)" value="${escapeHtml(seed?.cost || '')}" />
         </div>
 
         <div class="field span-2">
@@ -249,28 +404,36 @@ function openTropeFormModal(ctx, existing = null) {
 
         <div class="field span-2">
           <label class="field-label" for="trope-tags">Tags (optional, comma-separated)</label>
-          <input id="trope-tags" class="input" type="text" placeholder="e.g., Film Buff, Filmmaker, Rescue, Yellow Ticket" value="${escapeHtml((existing?.tags || []).join(', '))}" />
+          <input id="trope-tags" class="input" type="text" placeholder="e.g., Film Buff, Filmmaker, Rescue, Yellow Ticket" value="${escapeHtml((seed?.tags || []).join(', '))}" />
         </div>
 
         <div class="field span-2">
           <label class="field-label" for="trope-description">Description</label>
-          <textarea id="trope-description" class="textarea" rows="5" required placeholder="Card effect text. Separate paragraphs with a blank line.">${escapeHtml(existing?.description || '')}</textarea>
+          <textarea id="trope-description" class="textarea" rows="5" required placeholder="Card effect text. Separate paragraphs with a blank line.">${escapeHtml(seed?.description || '')}</textarea>
         </div>
 
         <div class="field span-2">
           <label class="field-label" for="trope-flavor">Flavor Quote (optional)</label>
-          <input id="trope-flavor" class="input" type="text" placeholder="Italicized quote at the bottom of the ticket" value="${escapeHtml(existing?.flavor || '')}" />
+          <input id="trope-flavor" class="input" type="text" placeholder="Italicized quote at the bottom of the ticket" value="${escapeHtml(seed?.flavor || '')}" />
         </div>
 
         <div class="field span-2">
           <label class="field-label" for="trope-levels">Difficulty Levels (optional, one per line)</label>
-          <textarea id="trope-levels" class="textarea" rows="4" placeholder="Optional tiered list (e.g., Omen Dread Ladder for I Don't Like It Here...)">${escapeHtml((existing?.difficultyLevels || []).join('\n'))}</textarea>
+          <textarea id="trope-levels" class="textarea" rows="4" placeholder="Optional tiered list (e.g., Omen Dread Ladder for I Don't Like It Here...)">${escapeHtml((seed?.difficultyLevels || []).join('\n'))}</textarea>
         </div>
       </div>
+
+      <!-- Live GitHub Publishing Box (updates in-place without losing form input) -->
+      <div id="trope-live-publish-host" class="live-publish-box"></div>
+      <div id="trope-publish-error" class="live-sync-feedback live-sync-feedback-error hidden" role="alert"></div>
     </form>
-    <div class="modal-footer">
+    <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;">
       <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
-      <button type="submit" form="trope-form" class="btn btn-primary">${isEdit ? 'Save Trope' : 'Create Trope'}</button>
+      <div class="row wrap" style="gap:0.45rem;">
+        <button type="submit" form="trope-form" class="btn btn-primary" id="btn-trope-submit">
+          ${isEdit ? 'Save Trope' : 'Create Trope'}
+        </button>
+      </div>
     </div>
   `;
 
@@ -278,8 +441,147 @@ function openTropeFormModal(ctx, existing = null) {
     wide: true,
     onMount(modalEl, close) {
       const form = modalEl.querySelector('#trope-form');
-      form.addEventListener('submit', (e) => {
+      const submitBtn = modalEl.querySelector('#btn-trope-submit');
+      const liveHost = modalEl.querySelector('#trope-live-publish-host');
+      const errorBox = modalEl.querySelector('#trope-publish-error');
+      let publishLive = ctx.store.isGitHubConnected();
+      let inlineSetupOpen = false;
+      let isSubmitting = false;
+      let draftId = existing?.id || null;
+
+      function updateSubmitButtonLabel() {
+        if (isSubmitting) return;
+        const connected = ctx.store.isGitHubConnected();
+        if (connected && publishLive) {
+          submitBtn.textContent = isEdit ? 'Save & Publish Live' : 'Create & Publish Live';
+        } else {
+          submitBtn.textContent = isEdit ? 'Save Locally' : 'Create Locally';
+        }
+      }
+
+      function renderLivePublishBox() {
+        const connected = ctx.store.isGitHubConnected();
+        const cfg = ctx.store.getGitHubConfig();
+
+        if (connected) {
+          liveHost.innerHTML = `
+            <div class="row-between wrap" style="gap:0.5rem;">
+              <label class="row" style="gap:0.5rem;cursor:pointer;font-size:0.86rem;">
+                <input type="checkbox" id="trope-publish-live-check" ${publishLive ? 'checked' : ''} />
+                <span>
+                  <strong>Publish live to GitHub</strong>
+                  <span class="muted mono" style="font-size:0.78rem;">(${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)} · ${escapeHtml(cfg.branch)})</span>
+                </span>
+              </label>
+              <span class="badge badge-confirmed">● Live Sync Ready</span>
+            </div>
+            <div class="muted" style="font-size:0.78rem;margin-top:0.3rem;">
+              ${
+                publishLive
+                  ? 'Hitting save adds this trope to the deck and pushes it straight to GitHub so all players can see it live.'
+                  : 'Unchecked: saves only in this browser until you publish from The Ticket Booth or Save & Share.'
+              }
+            </div>
+          `;
+          liveHost.querySelector('#trope-publish-live-check')?.addEventListener('change', (ev) => {
+            publishLive = ev.target.checked;
+            renderLivePublishBox();
+            updateSubmitButtonLabel();
+          });
+        } else {
+          liveHost.innerHTML = `
+            <div class="row-between wrap" style="gap:0.5rem;">
+              <div>
+                <div style="font-size:0.86rem;font-weight:600;">Local browser save only</div>
+                <div class="muted" style="font-size:0.78rem;">
+                  Connect GitHub once (GM setup) so saving pushes new tropes straight to the live app for all players.
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-inline-gh-toggle">
+                ${inlineSetupOpen ? 'Hide Setup' : 'Set Up Live Publish'}
+              </button>
+            </div>
+            ${
+              inlineSetupOpen
+                ? `
+                  <div class="stack" style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border);gap:0.55rem;">
+                    <div class="muted" style="font-size:0.79rem;line-height:1.5;">
+                      Paste a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-Grained GitHub Token ↗</a>
+                      with <strong>Contents: Read and write</strong> on <code>${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</code>. Your trope fields above stay untouched.
+                    </div>
+                    <div class="row wrap" style="gap:0.45rem;">
+                      <input
+                        id="inline-gh-token"
+                        class="input mono"
+                        type="password"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="github_pat_..."
+                        style="flex:1;min-width:220px;"
+                      />
+                      <button type="button" class="btn btn-sm btn-primary" id="btn-inline-gh-connect">
+                        Connect &amp; Enable Live Publish
+                      </button>
+                    </div>
+                    <div id="inline-gh-status" class="muted" style="font-size:0.78rem;"></div>
+                  </div>
+                `
+                : ''
+            }
+          `;
+
+          liveHost.querySelector('#btn-inline-gh-toggle')?.addEventListener('click', () => {
+            inlineSetupOpen = !inlineSetupOpen;
+            renderLivePublishBox();
+            if (inlineSetupOpen) {
+              liveHost.querySelector('#inline-gh-token')?.focus();
+            }
+          });
+
+          liveHost.querySelector('#btn-inline-gh-connect')?.addEventListener('click', async () => {
+            const tokenEl = liveHost.querySelector('#inline-gh-token');
+            const connectBtn = liveHost.querySelector('#btn-inline-gh-connect');
+            const statusEl = liveHost.querySelector('#inline-gh-status');
+            const token = (tokenEl?.value || '').trim();
+            if (!token) {
+              statusEl.textContent = 'Paste your GitHub token first.';
+              statusEl.style.color = 'var(--accent-hover)';
+              return;
+            }
+            connectBtn.disabled = true;
+            connectBtn.textContent = 'Verifying…';
+            statusEl.textContent = 'Verifying write access on GitHub…';
+            statusEl.style.color = '';
+            try {
+              const verified = await ctx.store.connectGitHub({
+                owner: cfg.owner,
+                repo: cfg.repo,
+                branch: cfg.branch,
+                token,
+              });
+              publishLive = true;
+              inlineSetupOpen = false;
+              renderLivePublishBox();
+              updateSubmitButtonLabel();
+              ctx.toast(`Connected to ${verified.repoFullName}! Ready to publish live.`, 'success');
+            } catch (err) {
+              connectBtn.disabled = false;
+              connectBtn.textContent = 'Connect & Enable Live Publish';
+              statusEl.textContent = err.message || 'Verification failed.';
+              statusEl.style.color = 'var(--accent-hover)';
+            }
+          });
+        }
+
+        updateSubmitButtonLabel();
+      }
+
+      renderLivePublishBox();
+
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (isSubmitting) return;
+
         const name = modalEl.querySelector('#trope-name').value.trim();
         const description = modalEl.querySelector('#trope-description').value.trim();
         if (!name || !description) {
@@ -299,7 +601,7 @@ function openTropeFormModal(ctx, existing = null) {
           .map((t) => t.trim())
           .filter(Boolean);
 
-        let id = existing?.id;
+        let id = draftId;
         if (!id) {
           const baseId = slugify(name);
           id = baseId;
@@ -307,13 +609,14 @@ function openTropeFormModal(ctx, existing = null) {
           while (ctx.store.get('tropes', id)) {
             id = `${baseId}-${suffix++}`;
           }
+          draftId = id;
         }
 
         const cleanExisting = existing ? { ...existing } : {};
         delete cleanExisting.status;
         delete cleanExisting.source;
 
-        const saved = ctx.store.upsert('tropes', {
+        const payload = {
           ...cleanExisting,
           id,
           name,
@@ -327,12 +630,52 @@ function openTropeFormModal(ctx, existing = null) {
           description,
           flavor: modalEl.querySelector('#trope-flavor').value.trim(),
           difficultyLevels,
-        });
+        };
 
-        close();
-        clearTropeRouteId();
-        ctx.toast(isEdit ? `Updated “${saved.name}”.` : `Created “${saved.name}”.`, 'success');
-        ctx.rerender();
+        errorBox.classList.add('hidden');
+        errorBox.textContent = '';
+
+        const shouldPublishLive = ctx.store.isGitHubConnected() && publishLive;
+        if (!shouldPublishLive) {
+          const saved = ctx.store.upsert('tropes', payload);
+          close();
+          clearTropeRouteId();
+          ctx.toast(
+            isEdit ? `Updated “${saved.name}” locally.` : `Created “${saved.name}” locally.`,
+            'success'
+          );
+          ctx.rerender();
+          return;
+        }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Publishing to GitHub…';
+
+        try {
+          const res = await ctx.store.publishItemToGitHub('tropes', payload, {
+            action: 'upsert',
+            message: isEdit ? `Update trope: ${name}` : `Add trope: ${name}`,
+          });
+          isSubmitting = false;
+          close();
+          clearTropeRouteId();
+          ctx.toast(
+            isEdit
+              ? `Published update to “${res.item.name}” live on GitHub!`
+              : `Published “${res.item.name}” live to GitHub! All players can see it now.`,
+            'success'
+          );
+          ctx.rerender();
+        } catch (err) {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Retry Publish Live';
+          errorBox.textContent = `Saved to your local deck, but GitHub publish failed: ${err.message}`;
+          errorBox.classList.remove('hidden');
+          ctx.toast('Saved locally, but GitHub publish failed.', 'error');
+          ctx.rerender();
+        }
       });
     },
   });
@@ -446,31 +789,51 @@ function openTropeDetailModal(ctx, trope) {
       });
 
       modalEl.querySelector('#btn-trope-duplicate')?.addEventListener('click', () => {
-        const copyName = `${trope.name} (Copy)`;
-        let newId = slugify(copyName);
-        let n = 2;
-        while (ctx.store.get('tropes', newId)) {
-          newId = `${slugify(copyName)}-${n++}`;
-        }
         const clone = structuredClone(trope);
+        delete clone.id;
         delete clone.status;
         delete clone.source;
-        const copy = ctx.store.upsert('tropes', {
+        delete clone.updatedAt;
+        openTropeFormModal(ctx, null, {
           ...clone,
-          id: newId,
-          name: copyName,
+          name: `${trope.name} (Copy)`,
         });
-        ctx.toast(`Duplicated as “${copy.name}”.`, 'success');
-        openTropeFormModal(ctx, copy);
       });
 
-      modalEl.querySelector('#btn-trope-delete')?.addEventListener('click', () => {
-        if (!window.confirm(`Delete trope “${trope.name}”?`)) return;
-        ctx.store.remove('tropes', trope.id);
-        close();
-        clearTropeRouteId();
-        ctx.toast(`Deleted “${trope.name}”.`, 'info');
-        ctx.rerender();
+      modalEl.querySelector('#btn-trope-delete')?.addEventListener('click', async () => {
+        const isLive = ctx.store.isGitHubConnected();
+        const promptMsg = isLive
+          ? `Delete trope “${trope.name}” and publish the removal live to GitHub?`
+          : `Delete trope “${trope.name}” from your local browser deck?`;
+        if (!window.confirm(promptMsg)) return;
+
+        if (!isLive) {
+          ctx.store.remove('tropes', trope.id);
+          close();
+          clearTropeRouteId();
+          ctx.toast(`Deleted “${trope.name}” locally.`, 'info');
+          ctx.rerender();
+          return;
+        }
+
+        const delBtn = modalEl.querySelector('#btn-trope-delete');
+        delBtn.disabled = true;
+        delBtn.textContent = 'Deleting…';
+        try {
+          await ctx.store.publishItemToGitHub('tropes', trope, {
+            action: 'delete',
+            message: `Remove trope: ${trope.name}`,
+          });
+          close();
+          clearTropeRouteId();
+          ctx.toast(`Deleted “${trope.name}” live from GitHub.`, 'success');
+          ctx.rerender();
+        } catch (err) {
+          close();
+          clearTropeRouteId();
+          ctx.toast(`Removed locally, but GitHub sync failed: ${err.message}`, 'error');
+          ctx.rerender();
+        }
       });
     },
   });
@@ -478,6 +841,8 @@ function openTropeDetailModal(ctx, trope) {
 
 export function render(container, ctx, params) {
   const allTropes = ctx.store.list('tropes');
+  const ghConnected = ctx.store.isGitHubConnected();
+  const hasLocalTropeEdits = ctx.store.dirty.tropes;
 
   const aspectNames = Array.from(
     new Set(allTropes.map((t) => (t.aspect || '').trim()).filter(Boolean))
@@ -504,9 +869,46 @@ export function render(container, ctx, params) {
               Table View
             </button>
           </div>
+          <button type="button" class="btn btn-sm btn-ghost" id="btn-sync-live-tropes" title="Pull latest live tropes directly from GitHub">
+            ↻ Sync Live
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm ${ghConnected ? 'btn-live-connected' : 'btn-secondary'}"
+            id="btn-gh-sync-setup"
+            title="${ghConnected ? 'GitHub Live Sync active — new tropes publish automatically' : 'Connect GitHub so GM trope edits go live for everyone'}"
+          >
+            ${ghConnected ? '● Live Sync' : 'GM Live Setup'}
+          </button>
           <button type="button" class="btn btn-primary" id="btn-new-trope">+ New Trope</button>
         </div>
       </header>
+
+      ${
+        hasLocalTropeEdits
+          ? `
+            <section class="panel row-between wrap" style="margin-bottom:1rem;padding:0.75rem 1rem;gap:0.75rem;border-left:3px solid var(--brass);">
+              <div>
+                <strong style="font-size:0.9rem;">Unpublished local trope edits</strong>
+                <div class="muted" style="font-size:0.82rem;">
+                  ${
+                    ghConnected
+                      ? 'Your local trope changes are saved in this browser. Push them live to GitHub so other players can see them.'
+                      : 'Your trope edits are currently saved only in this browser. Connect GitHub (GM Setup) to publish them live for everyone.'
+                  }
+                </div>
+              </div>
+              <div class="row wrap" style="gap:0.45rem;">
+                ${
+                  ghConnected
+                    ? `<button type="button" class="btn btn-sm btn-primary" id="btn-publish-local-tropes">Publish Local Edits to GitHub</button>`
+                    : `<button type="button" class="btn btn-sm btn-primary" id="btn-banner-connect-gh">Connect GitHub to Publish Live</button>`
+                }
+              </div>
+            </section>
+          `
+          : ''
+      }
 
       <!-- Scope Tabs + Archetype Quick-Filter Bar -->
       <section class="panel stack" style="margin-bottom:1rem;padding:0.85rem 1rem;gap:0.7rem;" aria-label="Archetype Filters">
@@ -989,6 +1391,55 @@ export function render(container, ctx, params) {
   });
 
   container.querySelector('#btn-new-trope')?.addEventListener('click', () => openTropeFormModal(ctx));
+
+  container.querySelector('#btn-gh-sync-setup')?.addEventListener('click', () => {
+    openGitHubSyncModal(ctx);
+  });
+
+  container.querySelector('#btn-banner-connect-gh')?.addEventListener('click', () => {
+    openGitHubSyncModal(ctx);
+  });
+
+  container.querySelector('#btn-sync-live-tropes')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = 'Syncing…';
+    try {
+      const res = await ctx.store.syncCollectionFromGitHub('tropes');
+      if (res.preservedLocalEdits) {
+        ctx.toast(
+          'Pulled live baseline from GitHub, keeping your unpublished local edits intact.',
+          'info'
+        );
+      } else if (res.changed) {
+        ctx.toast(`Synced live deck (${res.count} tropes) from GitHub!`, 'success');
+      } else {
+        ctx.toast(`Deck is already up to date (${res.count} tropes).`, 'info');
+      }
+      ctx.rerender();
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = '↻ Sync Live';
+      ctx.toast(`Live sync failed: ${err.message}`, 'error');
+    }
+  });
+
+  container.querySelector('#btn-publish-local-tropes')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = 'Publishing…';
+    try {
+      await ctx.store.publishCollectionToGitHub('tropes', {
+        message: 'Publish trope deck updates via Carousel Compendium',
+      });
+      ctx.toast('Published local trope edits live to GitHub!', 'success');
+      ctx.rerender();
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Publish Local Edits to GitHub';
+      ctx.toast(`GitHub publish failed: ${err.message}`, 'error');
+    }
+  });
 
   // Auto-open Detail Modal if navigated directly to #/tropes/<id>
   if (params?.id) {

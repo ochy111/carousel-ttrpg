@@ -63,11 +63,15 @@ This repository already includes `.github/workflows/pages.yml` for automated Git
 
 ## How Friends & the GM Keep Data Updated
 
+- **Direct GM Live Publishing (Recommended):**
+  1. The repository owner creates a **Fine-Grained Personal Access Token** at `https://github.com/settings/personal-access-tokens/new` scoped **only** to this repository with **Contents: Read and write**.
+  2. On the live site, the GM clicks **GM Live Setup** in **The Ticket Booth** (`#/tropes`) or opens **Save & Share** (`#/sync`) and pastes the token once (saved only in the GM's browser `localStorage`, never committed to GitHub).
+  3. Whenever the GM creates, edits, or deletes a Trope and clicks **Create & Publish Live** / **Save & Publish Live**, it adds the trope to the deck and commits `data/tropes.json` directly to GitHub.
+  4. Other players automatically pull the latest live trope deck on page load (or anytime via **↻ Sync Live** in The Ticket Booth), and GitHub Pages also redeploys automatically within ~30 seconds.
 - **Friends playing on the live site** can create/edit characters in their browser (saved automatically in `localStorage`) and click **Share Link** to send a URL-encoded copy of their character sheet straight to the GM or other players—no login or backend required.
-- **Updating canonical wiki content** (new Tropes, Archetypes, Rules, or Cast updates):
-  1. **Locally**: Run `node server.mjs`, edit in the browser, click **Save All Changes to Disk** in **Save & Share**, then run `git add data/ && git commit -m "Update tropes" && git push`.
-  2. **On GitHub Pages**: Edit in the browser, click **Download JSON** for the modified collection(s) in **Save & Share**, and upload/commit the updated file into `data/` on GitHub. GitHub Pages automatically redeploys!
-  3. **Directly on GitHub**: Edit `data/tropes.json`, `data/archetypes.json`, `data/rules.json`, or `data/characters.json` directly in GitHub's web editor.
+- **Alternative ways to update canonical wiki content**:
+  1. **Locally**: Run `node server.mjs`, edit in the browser, click **Save All to Disk** in **Save & Share**, then run `git add data/ && git commit -m "Update tropes" && git push`.
+  2. **Manual JSON Upload**: Edit in the browser, click **Download JSON** for the modified collection(s) in **Save & Share**, and commit the updated file into `data/` on GitHub.
 
 ---
 
@@ -88,7 +92,8 @@ carousel-ttrpg/
 │   └── characters.json          # Player character roster
 └── js/
     ├── app.js                   # Router, Ctrl+K search, 4dF dice drawer, modals
-    ├── store.js                 # Data loader, localStorage overlay, JSON import/export, URL sharing
+    ├── github.js                # Direct GitHub Contents API live sync & publishing client
+    ├── store.js                 # Data loader, localStorage overlay, GitHub live sync, JSON import/export
     ├── utils.js                 # Stats metadata, ticket colors, Fate ladder, Markdown renderer
     └── views/                   # Home, Wiki, Archetypes, Tropes, Characters, Builder, Sync
 ```

@@ -28,8 +28,8 @@ jobs:
           VER="${GITHUB_SHA:0:8}"
           sed -i -E "s#(href=\"\./css/[^\"]+\.css)(\?v=[^\"]*)?\"#\1?v=${VER}\"#g" index.html
           sed -i -E "s#(src=\"\./js/app\.js)(\?v=[^\"]*)?\"#\1?v=${VER}\"#g" index.html
-          sed -i -E "s#(from '\./(store|utils|views/[a-z]+)\.js)(\?v=[^']*)?'#\1?v=${VER}'#g" js/app.js
-          sed -i -E "s#(from '\.\./(store|utils)\.js)(\?v=[^']*)?'#\1?v=${VER}'#g" js/views/*.js
+          sed -i -E "s#(from '\./(store|utils|github|views/[a-z]+)\.js)(\?v=[^']*)?'#\1?v=${VER}'#g" js/app.js js/store.js
+          sed -i -E "s#(from '\.\./(store|utils|github)\.js)(\?v=[^']*)?'#\1?v=${VER}'#g" js/views/*.js
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

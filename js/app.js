@@ -457,6 +457,18 @@ function route() {
 
 /* ---------- Boot ---------- */
 store.subscribe(updateDirtyIndicator);
+store.onLiveSync(({ collection, count, silent }) => {
+  if (!store.ready) return;
+  if (modalRoot.classList.contains('hidden')) {
+    const { base } = parseRoute();
+    if (base === '/' || base === '/tropes' || base === '/characters' || base === '/sync') {
+      route();
+    }
+  }
+  if (silent && collection === 'tropes') {
+    toast(`Synced ${count} live tropes from GitHub.`, 'info');
+  }
+});
 window.addEventListener('hashchange', route);
 
 (async function boot() {

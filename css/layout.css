@@ -2196,3 +2196,47 @@
     max-width: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   GitHub Live Sync Controls & Inline Publish Box
+   -------------------------------------------------------------------------- */
+
+.btn-live-connected {
+  background: var(--status-confirmed-bg);
+  color: var(--status-confirmed-fg);
+  border-color: var(--status-confirmed-border);
+}
+.btn-live-connected:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: var(--status-confirmed-fg);
+}
+
+.live-publish-box {
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.live-sync-feedback {
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.live-sync-feedback-error {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--ink-strong);
+}
+
+.live-sync-feedback-info {
+  border-color: var(--brass-border);
+  background: var(--brass-soft);
+  color: var(--ink);
+}
+

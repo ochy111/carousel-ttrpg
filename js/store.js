@@ -5,10 +5,23 @@
  * 1. On boot, fetches canonical JSON from ./data/{archetypes,tropes,rules,characters}.json.
  * 2. Overlays any local browser edits stored in localStorage so changes persist immediately
  *    for players and GMs even on static GitHub Pages hosting.
- * 3. Detects if optional local server.mjs is running (/api/health) so the GM can save
+ * 3. Supports live GitHub Sync (Contents API) so the GM can publish new/edited tropes
+ *    straight to GitHub on Save, and players can immediately pull the latest deck from
+ *    GitHub without waiting for GitHub Pages to finish redeploying.
+ * 4. Detects if optional local server.mjs is running (/api/health) so the GM can also save
  *    changes directly back to ./data/*.json on disk with one click.
- * 4. Supports full JSON export/import and URL-based Character Sharing.
+ * 5. Supports full JSON export/import and URL-based Character Sharing.
  */
+
+import {
+  loadGitHubConfig,
+  saveGitHubConfig,
+  clearGitHubConfig,
+  isGitHubConfigured,
+  verifyGitHubConnection,
+  fetchRemoteCollection,
+  commitRemoteCollection,
+} from './github.js';
 
 const STORAGE_PREFIX = 'carousel_ttrpg_v1_';
 const COLLECTIONS = ['archetypes', 'tropes', 'rules', 'characters'];
@@ -34,7 +47,11 @@ class CarouselStore {
       characters: false,
     };
     this.localSaveAvailable = false;
+    this.githubConfig = loadGitHubConfig();
+    this.lastLiveSyncAt = null;
+    this.liveSyncSource = 'pages';
     this.listeners = new Set();
+    this.liveSyncListeners = new Set();
     this.ready = false;
   }
 
@@ -43,13 +60,26 @@ class CarouselStore {
     return () => this.listeners.delete(fn);
   }
 
+  onLiveSync(fn) {
+    this.liveSyncListeners.add(fn);
+    return () => this.liveSyncListeners.delete(fn);
+  }
+
   notify() {
     this.listeners.forEach((fn) => {
       try { fn(this); } catch (e) { console.error(e); }
     });
   }
 
+  _notifyLiveSync(detail) {
+    this.liveSyncListeners.forEach((fn) => {
+      try { fn(detail); } catch (e) { console.error(e); }
+    });
+  }
+
   async init() {
+    this.githubConfig = loadGitHubConfig();
+
     // Load canonical JSON files in parallel
     const results = await Promise.all(
       COLLECTIONS.map(async (col) => {
@@ -89,7 +119,185 @@ class CarouselStore {
 
     this.ready = true;
     this.notify();
+
+    // In hosted/static mode, quietly pull the latest live tropes from GitHub so players
+    // see newly added tropes immediately even before GitHub Pages finishes rebuilding.
+    if (!this.localSaveAvailable) {
+      this.syncCollectionFromGitHub('tropes', { silent: true }).catch(() => {
+        // Silently ignore offline/rate-limit errors; ./data/tropes.json is already loaded.
+      });
+    }
   }
+
+  /* ---------- GitHub Live Sync ---------- */
+
+  isGitHubConnected() {
+    return isGitHubConfigured(this.githubConfig);
+  }
+
+  getGitHubConfig() {
+    return { ...this.githubConfig };
+  }
+
+  async connectGitHub(cfg) {
+    const verified = await verifyGitHubConnection(cfg);
+    this.githubConfig = saveGitHubConfig({
+      owner: verified.owner,
+      repo: verified.repo,
+      branch: verified.branch,
+      token: verified.token,
+      connectedUser: verified.connectedUser,
+      connectedAt: new Date().toISOString(),
+    });
+    this.notify();
+    return verified;
+  }
+
+  disconnectGitHub() {
+    this.githubConfig = clearGitHubConfig();
+    this.notify();
+  }
+
+  async syncCollectionFromGitHub(col, { force = false, silent = false } = {}) {
+    if (!COLLECTIONS.includes(col)) {
+      throw new Error(`Unknown collection: ${col}`);
+    }
+    const remote = await fetchRemoteCollection(col, this.githubConfig);
+    const prevRepoJson = JSON.stringify(this.repoData[col]);
+    const nextRepoJson = JSON.stringify(remote.items);
+    const changed = prevRepoJson !== nextRepoJson;
+
+    this.repoData[col] = structuredClone(remote.items);
+    this.lastLiveSyncAt = new Date().toISOString();
+    this.liveSyncSource = 'github';
+
+    let preservedLocalEdits = false;
+    if (!this.dirty[col] || force) {
+      this.data[col] = structuredClone(remote.items);
+      localStorage.removeItem(STORAGE_PREFIX + col);
+      this.dirty[col] = false;
+    } else {
+      preservedLocalEdits = true;
+      this.dirty[col] = JSON.stringify(this.data[col]) !== nextRepoJson;
+      if (!this.dirty[col]) {
+        localStorage.removeItem(STORAGE_PREFIX + col);
+        preservedLocalEdits = false;
+      }
+    }
+
+    this.notify();
+    if (changed && !preservedLocalEdits) {
+      this._notifyLiveSync({
+        collection: col,
+        count: remote.items.length,
+        silent,
+      });
+    }
+
+    return {
+      changed,
+      count: remote.items.length,
+      sha: remote.sha,
+      preservedLocalEdits,
+    };
+  }
+
+  /**
+   * Save a single item change locally and immediately publish it to GitHub using
+   * a safe read-modify-write against the latest remote data/<col>.json.
+   */
+  async publishItemToGitHub(col, item, { action = 'upsert', message } = {}) {
+    if (!COLLECTIONS.includes(col)) {
+      throw new Error(`Unknown collection: ${col}`);
+    }
+
+    const hadLocalEditsBefore = this.dirty[col];
+    let savedItem = item;
+
+    if (action === 'delete') {
+      this.remove(col, item.id);
+    } else {
+      savedItem = this.upsert(col, item);
+    }
+
+    const commitMessage =
+      message ||
+      (action === 'delete'
+        ? `Remove ${col.replace(/s$/, '')}: ${item.name || item.id}`
+        : `Save ${col.replace(/s$/, '')}: ${savedItem.name || savedItem.id}`);
+
+    const result = await commitRemoteCollection(
+      col,
+      (remoteItems) => {
+        if (action === 'delete') {
+          return remoteItems.filter((x) => x.id !== item.id);
+        }
+        const idx = remoteItems.findIndex((x) => x.id === savedItem.id);
+        if (idx >= 0) {
+          remoteItems[idx] = savedItem;
+        } else {
+          remoteItems.push(savedItem);
+        }
+        return remoteItems;
+      },
+      { message: commitMessage, config: this.githubConfig }
+    );
+
+    this.repoData[col] = structuredClone(result.items);
+    this.lastLiveSyncAt = new Date().toISOString();
+    this.liveSyncSource = 'github';
+
+    if (!hadLocalEditsBefore) {
+      this.data[col] = structuredClone(result.items);
+      localStorage.removeItem(STORAGE_PREFIX + col);
+      this.dirty[col] = false;
+    } else {
+      this.dirty[col] = JSON.stringify(this.data[col]) !== JSON.stringify(this.repoData[col]);
+      if (!this.dirty[col]) {
+        localStorage.removeItem(STORAGE_PREFIX + col);
+      }
+    }
+
+    this.notify();
+    return { item: savedItem, ...result };
+  }
+
+  /**
+   * Publish the entire local collection array directly to data/<col>.json on GitHub.
+   */
+  async publishCollectionToGitHub(col, { message } = {}) {
+    if (!COLLECTIONS.includes(col)) {
+      throw new Error(`Unknown collection: ${col}`);
+    }
+    const itemsSnapshot = structuredClone(this.data[col]);
+    const commitMessage = message || `Update data/${col}.json via Carousel Compendium`;
+    const result = await commitRemoteCollection(col, itemsSnapshot, {
+      message: commitMessage,
+      config: this.githubConfig,
+    });
+
+    this.repoData[col] = structuredClone(result.items);
+    this.data[col] = structuredClone(result.items);
+    this.dirty[col] = false;
+    this.lastLiveSyncAt = new Date().toISOString();
+    this.liveSyncSource = 'github';
+    localStorage.removeItem(STORAGE_PREFIX + col);
+    this.notify();
+    return result;
+  }
+
+  async publishAllDirtyToGitHub() {
+    const published = [];
+    for (const col of COLLECTIONS) {
+      if (this.dirty[col]) {
+        await this.publishCollectionToGitHub(col);
+        published.push(col);
+      }
+    }
+    return published;
+  }
+
+  /* ---------- Local Storage & Collection CRUD ---------- */
 
   _loadLocal(col) {
     try {
