@@ -6931,10 +6931,11 @@
       "General",
       "Canon"
     ],
-    "description": "Grants an unresolved pre-Carousel tragedy as a Background Aspect. You may equip grief, ghost, or trauma-linked tropes regardless of Archetype, and whenever the GM compels your past via a flashback or haunting, gain +1 extra Fate Point or a free invoke toward resolving the threat.",
+    "description": "Grants an unresolved pre-Carousel tragedy as a Background Aspect. You may equip grief, ghost, or trauma-linked tropes regardless of Archetype, and whenever the GM compels your past via a flashback or haunting, gain +1 Narrative Momentum or a free invoke toward resolving the threat.",
     "flavor": "You came to Carousel hoping to leave the wreckage behind, only to discover the town builds whole sets out of your worst memories.",
     "difficultyLevels": [],
-    "mechanicTag": ""
+    "mechanicTag": "",
+    "updatedAt": "2027-01-01T20:50:58.508Z"
   },
   {
     "id": "univ-amateur-paranormal-investigator",
