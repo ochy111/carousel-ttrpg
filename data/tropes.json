@@ -7098,5 +7098,24 @@
     "flavor": "When the playwright stages a murder inside the haunted theater, the real killer can't help stepping onto the chalk mark.",
     "difficultyLevels": [],
     "mechanicTag": ""
+  },
+  {
+    "id": "all-according-to-keikaku-translator-note-keikaku-means-plan",
+    "name": "All According to Keikaku (Translator note: Keikaku means plan)",
+    "type": "Buff",
+    "archetype": "Scholar",
+    "aspect": "",
+    "statUsed": "Savvy",
+    "cost": "1 Narrative Momentum",
+    "tags": [
+      "Scholar",
+      "Buff",
+      "Homebrew"
+    ],
+    "mechanicTag": "",
+    "description": "The player can spend a Narrative momentum to gain a large bonus (+4) to savvy when they make a complicated plan in the Finale phase. \n\nThis may only be done if the player demonstrates their ability as a planner On-screen during the Party phase.",
+    "flavor": "",
+    "difficultyLevels": [],
+    "updatedAt": "2027-01-01T20:14:11.922Z"
   }
 ]
